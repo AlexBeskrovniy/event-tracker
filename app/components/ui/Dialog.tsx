@@ -1,15 +1,62 @@
-import { PropsWithChildren } from "react";
+'use client';
+
+import { useRef, useEffect, type PropsWithChildren } from "react";
+import Icon, { Icons } from '@/app/components/ui/Icon';
 
 type DialogProps = {
-    id: string;
+    isOpen: boolean;
+    setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+    closeBtn?: boolean;
 }
 
-export default function Dialog({ id }: PropsWithChildren<DialogProps>) {
-    return (
-        <dialog id={id}>
-            
+export default function Dialog({ isOpen, setOpen, closeBtn, children }: PropsWithChildren<DialogProps>) {
+    const dialogRef = useRef<HTMLDialogElement>(null);
 
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        isOpen ? dialog.showModal() : dialog.close();
+    }, [isOpen]);
+
+    function handleClose() {
+        if (setOpen) {
+            setOpen(false)
+        }
+    }
+
+    function handleKeyDown(event: React.KeyboardEvent<HTMLDialogElement>) {
+        if (event.key === "Escape") {
+            handleClose();
+        }
+    };
+
+    function handleClick(event: React.MouseEvent<HTMLDialogElement>) {
+        if (event.target === dialogRef.current) {
+            handleClose();
+        }
+    }
+
+    return (
+        <dialog
+            ref={dialogRef}
+            className='size-full max-w-full max-h-full bg-transparent open:grid open:place-items-center backdrop:bg-black backdrop:opacity-90 backdrop:blur-3xl'
+            onKeyDown={handleKeyDown}
+            onClick={handleClick}
+        >
+            { closeBtn && (
+                <button
+                    className='absolute top-8 right-8 size-11 cursor-pointer'
+                    onClick={handleClose}
+                >
+                    <Icon size='2em' id={Icons.CLOSE} />
+                </button>
+            )}
+            <div className='size-fit'>
+                {children}
+            </div>
         </dialog>
     );
 
 }
+

@@ -7,6 +7,8 @@ import Cell from '@/app/components/Cell';
 import WeekBar from '@/app/components/WeekBar';
 import Navigation from '@/app/components/Nav';
 import EventForm from '@/app/components/EventForm';
+import Dialog from '@/app/components/ui/Dialog';
+import Icon, { Icons } from '@/app/components/ui/Icon';
 import { useCalendarContext } from '@/app/components/CalendarProvider';
 import { Event } from '@/db/schema';
 
@@ -22,6 +24,7 @@ export default function Month() {
 
     const [month, setMonth] = useState<number>(initMonth);
     const [year, setYear] = useState<number>(initYear);
+    const [dialogOpen, setDialogOpen] = useState<boolean>(false);
 
     const changeMonth = (dir: number) => {
         if (month === 0 && dir === -1) {
@@ -67,14 +70,25 @@ export default function Month() {
             <h3 className='mb-8'>{ selectedMonthTitle }</h3>
             <h1>{ calendar.slug }</h1>
             <h1>{ calendar.user?.name }</h1>
-            <div className='mb-8'>
+            <div className='app-container'>
                 <WeekBar />
                 <div className='grid gap-1 grid-cols-7 grid-rows-6'>
                     { dayCells }
                 </div>
+                <div className='my-8'>
+                    <Navigation changeMonth={changeMonth} />
+                </div>
             </div>
-            <Navigation changeMonth={changeMonth} />
-            <EventForm defaultDate={formDefaultDate} />
+
+            <button
+                className='size-12 bg-(--accent) flex-center mx-auto cursor-pointer fixed bottom-0 w-full'
+                onClick={() => setDialogOpen(true)}
+            >
+                <Icon id={Icons.PLUS} />
+            </button>
+            <Dialog isOpen={dialogOpen} setOpen={setDialogOpen} closeBtn>
+                <EventForm defaultDate={formDefaultDate} />
+            </Dialog>
         </>
     );
 }

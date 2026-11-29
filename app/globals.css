@@ -4,12 +4,12 @@
   /* --background: #ffffff; */
   /* --foreground: #171717; */
     --background: #18181A;
+    --foreground: #ededed;
     --background-contrast: #111111;
     --background-highlight: #3B3B3B;
     --text-color: #DDDDDD;
     --accent: #032235;
     --color-warn: yellow;
-    --foreground: #ededed;
 }
 
 @theme inline {
@@ -19,75 +19,76 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* @media (prefers-color-scheme: dark) { */
-/*   :root { */
-/*     --background: #18181A; */
-/*     --background-contrast: #111111; */
-/*     --foreground: #ededed; */
-/*   } */
-/* } */
+@layer base {
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: Arial, Helvetica, sans-serif;
+    }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+    label {
+      @apply text-sm opacity-80;
+    }
 
-label {
-  @apply text-sm opacity-80;
-}
+    input {
+      @apply border rounded-sm py-1 px-1.5;
+    }
 
-input {
-  @apply border rounded-sm py-1 px-1.5;
-}
-
-button {
-  @apply rounded-sm py-1 px-1.5;
+    button {
+      @apply rounded-sm py-1 px-1.5;
+    }
 }
 
 /* It must not a part of global styles (Cell component class mods) */
-.holiday {
-  background-color: oklch(from var(--background) calc(l + 0.05) c h);
+@layer components {
+    .holiday {
+        background-color: oklch(from var(--background) calc(l + 0.05) c h);
 
-  &:hover {
-    background-color: var(--background-highlight);
-  }
+        &:hover {
+            background-color: var(--background-highlight);
+        }
+    }
+
+    .active {
+        background-color: var(--accent);
+    }
+
+    .filled {
+        &::after {
+            content: "";
+            position: absolute;
+            top: .4rem;
+            right: .4rem;
+            width: .4rem;
+            height: .4rem;
+            background-color: var(--color-warn);
+            border-radius: 50%;
+        }
+    }
 }
-
-.active {
-  background-color: var(--accent);
-}
-
-.filled {
-  &::after {
-    content: "";
-    position: absolute;
-    top: .4rem;
-    right: .4rem;
-    width: .4rem;
-    height: .4rem;
-    background-color: var(--color-warn);
-    border-radius: 50%;
-  }
-}
-
 
 /* Utils */
-.abs-full {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+@utility app-container {
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: 2rem;
 }
 
-.flex-center {
+@utility abs-full {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@utility flex-center {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.flex-between {
+@utility flex-between {
     display: flex;
     justify-content: space-between;
     align-items: center;
