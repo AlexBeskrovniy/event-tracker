@@ -34,13 +34,17 @@
       @apply border rounded-sm py-1 px-1.5;
     }
 
+    textarea {
+      @apply border rounded-sm py-1 px-1.5;
+    }
+
     button {
       @apply rounded-sm py-1 px-1.5;
     }
 }
 
 /* It must not a part of global styles (Cell component class mods) */
-@layer components {
+/* @layer components { */
     .holiday {
         background-color: oklch(from var(--background) calc(l + 0.05) c h);
 
@@ -65,7 +69,7 @@
             border-radius: 50%;
         }
     }
-}
+/* } */
 
 /* Utils */
 @utility app-container {

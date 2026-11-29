@@ -17,49 +17,143 @@ export default function EventForm({ defaultDate }: EventFormProps) {
     const calendar = useCalendarContext();
 
     return (
-        <form className="form" action={formAction}>
-            {state.message && state.message}
-            <div className="form-date-input-wrapper">
-                <span className="form-date-input-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                </span>
-                <input
-                    className="form-input"
-                    type="date"
-                    name="date"
-                    defaultValue={defaultDate}
-                    required
-                />
-            </div>
-            <input
-                className="form-input"
-                type="text"
-                name="title"
-                placeholder='Name'
-                required
-            />
-            <select name="priority" defaultValue={'low'}>
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-            </select>
-            <textarea
-                className="form-textarea"
-                name="description" 
-                rows={5}
-                placeholder='Notes'
+        <div className='bg-(--background-contrast) px-4 py-6 my-auto w-[min(400px,90vw)] flex flex-col border rounded-lg'>
+        <h1 className='text-2xl font-bold'>Add new event</h1>
+            <form
+                action={formAction}
+                className='flex flex-col gap-10 my-8'
             >
-            </textarea>
-            
-            <input type="hidden" name="calendar_id" value={calendar?.id} />
+                {state.message && !state.success && (
+                    <div className="rounded-md px-3 py-2 text-sm text-red-500">
+                        {state.message}
+                    </div>
+                )}
+                
+                <fieldset
+                    className='flex flex-col gap-4 text-start'
+                    disabled={isPending}
+                >
+                    <div className='flex flex-col gap-2'>
+                        <label htmlFor='event-date'>Date</label>
+                        <div className=''>
+                        {/*<span className="form-date-input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </span>*/}
+                            <input
+                                className='w-full'
+                                type="date"
+                                name="date"
+                                id="event-date"
+                                aria-describedby='date-error'
+                                defaultValue={defaultDate}
+                                required
+                            />
+                            {state?.errors?.properties?.date && (
+                                state.errors?.properties?.date.errors?.map(error => (
+                                    <p key={'date-error'} id="date-error" className="text-sm text-red-500">
+                                        {error}
+                                    </p>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                    
+                    <div className='flex flex-col gap-2'>
+                        <label htmlFor='event-title'>Title</label>
+                        <input
+                            type="text"
+                            name="title"
+                            id="event-title"
+                            aria-describedby='title-error'
+                            required
+                        />
+                        {state?.errors?.properties?.title && (
+                            state.errors?.properties?.title.errors?.map(error => (
+                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                                    {error}
+                                </p>
+                            ))
+                        )}
+                    </div>
+                    <div className='flex flex-col gap-2'>
+                        <p className='text-sm opacity-80'>Priority</p>
+                        <div className='flex items-center gap-10'>
+                            <div className='flex item-center gap-4'>
+                                <label htmlFor="priority-radio-1">Low</label>
+                                <input
+                                    type="radio"
+                                    name="priority"
+                                    value="low"
+                                    id="priority-radio-1"
+                                    aria-describedby='priority-error'
+                                />
+                            </div>
 
-            <button disabled={isPending}>Submit</button>
-        </form>
+                            <div className='flex item-center gap-4'>
+                                <label htmlFor="priority-radio-2">Medium</label>
+                                <input
+                                    type="radio"
+                                    name="priority"
+                                    value="medium"
+                                    id="priority-radio-2"
+                                    aria-describedby='priority-error'
+                                    defaultChecked
+                                />
+                            </div>
+
+                            <div className='flex item-center gap-4'>
+                                <label htmlFor="priority-radio-3">High</label>
+                                <input
+                                    type="radio"
+                                    name="priority"
+                                    value="high"
+                                    id="priority-radio-3"
+                                    aria-describedby='priority-error'
+                                />
+                            </div>
+                        </div>
+                        {state?.errors?.properties?.priority && (
+                            state.errors?.properties?.priority.errors?.map(error => (
+                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                                    {error}
+                                </p>
+                            ))
+                        )}
+                    </div>
+                    <div className='flex flex-col gap-2'>
+                        <label htmlFor='event-description'>Notes</label>
+                        <textarea
+                            name="description" 
+                            id="event-description"
+                            aria-describedby='description-error'
+                            rows={5}
+                        >
+                        </textarea>
+                        {state?.errors?.properties?.description && (
+                            state.errors?.properties?.description.errors?.map(error => (
+                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                                    {error}
+                                </p>
+                            ))
+                        )}
+                    </div>
+                        
+                    <input type="hidden" name="calendar_id" value={calendar?.id} />
+                </fieldset>
+
+                <button
+                    className='bg-white text-black'
+                    disabled={isPending}
+                >
+                    Submit
+                </button>
+            </form>
+        </div>
     );
 
 }

@@ -40,7 +40,7 @@ export default function Dialog({ isOpen, setOpen, closeBtn, children }: PropsWit
     return (
         <dialog
             ref={dialogRef}
-            className='size-full max-w-full max-h-full bg-transparent open:grid open:place-items-center backdrop:bg-black backdrop:opacity-90 backdrop:blur-3xl'
+            className='size-full max-w-full max-h-full bg-transparent open:grid open:place-items-center backdrop:bg-black backdrop:opacity-90 backdrop:blur-3xl text-inherit'
             onKeyDown={handleKeyDown}
             onClick={handleClick}
         >
