@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useActionState } from 'react';
 import { signUpWithEmail, type ActionResponse } from '@/app/actions/auth';
-
+import FormButton from '@/app/components/ui/FormButton';
 import { GoogleSignInButton } from '@/app/components/auth/GoogleSignInButton';
 
 const initialState: ActionResponse = {
@@ -111,12 +111,7 @@ export default function SignUpPage() {
                     </div>
                 )}
 
-                <button
-                    className='bg-white text-black'
-                    disabled={isPending}
-                >
-                    Sign Up
-                </button>
+                <FormButton loading={isPending} text={'Submit'} />
                 {/* <button className='bg-gray-600 text-black flex justify-center items-center gap-8'>
                     <svg viewBox="0 0 256 256" width="2em" height="2em"><rect fill="none"/><path d="M128,128h88a88,88,0,1,1-20.11-56" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="24"/></svg>
                     Continue with Google

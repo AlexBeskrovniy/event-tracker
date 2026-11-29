@@ -1,6 +1,7 @@
 import { createEvent, type ActionResponse } from '@/app/actions/events';
 import { useActionState } from 'react';
 import { useCalendarContext } from '@/app/components/CalendarProvider';
+import FormButton from '@/app/components/ui/FormButton';
 
 type EventFormProps = {
     defaultDate: string;
@@ -146,15 +147,8 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                     <input type="hidden" name="calendar_id" value={calendar?.id} />
                 </fieldset>
 
-                <button
-                    className='bg-white text-black'
-                    disabled={isPending}
-                >
-                    Submit
-                </button>
+                <FormButton loading={isPending} text={'Submit'} />
             </form>
         </div>
     );
-
 }
-            // <SubmitButton loading={loading} />
