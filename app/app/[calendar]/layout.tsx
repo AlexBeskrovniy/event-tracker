@@ -1,23 +1,30 @@
-import CalendarProvider from "@/app/components/CalendarProvider";
+import dayjs from 'dayjs'
 import { PropsWithChildren } from "react";
 import { notFound } from 'next/navigation';
-import { auth } from '@/lib/auth/server';
 import { getOneCalendar } from '@/lib/dal';
+import { getMonthRange } from '@/lib/helpers';
+import CalendarProvider from "@/app/components/providers/CalendarProvider";
 import Header from '@/app/components/Header';
 
+
 export default async function CalendarLayout({ params, children }: PropsWithChildren & { params: Promise<{calendar: string}> }) {
-    const { data: session } = await auth.getSession();
-    if (!session?.user) return;
+    const initYear = dayjs().year();
+    const initMonth = dayjs().month();
 
     const { calendar } = await params;
-    const currentCalendar = await getOneCalendar(session.user.id, calendar) 
+    const currentCalendar = await getOneCalendar(calendar, getMonthRange(initYear, initMonth));
 
     if (!currentCalendar) {
         notFound();
     } 
     return (
-        <CalendarProvider key={calendar} calendar={currentCalendar}>
-            <Header user={session.user} />
+        <CalendarProvider
+            slug={calendar}
+            defaultYear={initYear}
+            defaultMonth={initMonth}
+            initialData={currentCalendar}
+        >
+            <Header user={currentCalendar.user} />
             { children }
         </CalendarProvider>
     );

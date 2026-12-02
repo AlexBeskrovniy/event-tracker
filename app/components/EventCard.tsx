@@ -3,7 +3,7 @@ import Icon, { Icons } from '@/app/components/ui/Icon';
 import Badge from './PriorityBadge';
 
 type EventCardProps = {
-    event: Event
+    event: Omit<Event, 'createdAt' | 'updatedAt'>
 }
 
 export default function EventCard({ event }: EventCardProps) {

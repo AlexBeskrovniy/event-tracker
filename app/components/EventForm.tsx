@@ -1,6 +1,6 @@
 import { createEvent, type ActionResponse } from '@/app/actions/events';
 import { useActionState } from 'react';
-import { useCalendarContext } from '@/app/components/CalendarProvider';
+import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 import FormButton from '@/app/components/ui/FormButton';
 
 type EventFormProps = {
@@ -15,7 +15,7 @@ const initialState: ActionResponse = {
 
 export default function EventForm({ defaultDate }: EventFormProps) {
     const [state, formAction, isPending] = useActionState(createEvent, initialState);
-    const calendar = useCalendarContext();
+    const { calendar } = useCalendarContext();
 
     return (
         <div className='bg-(--background-contrast) px-4 py-6 my-auto w-[min(400px,90vw)] flex flex-col border rounded-lg'>

@@ -3,7 +3,7 @@
 import dayjs from 'dayjs';
 import Link from 'next/link';
 import { Event } from '@/db/schema';
-import { useCalendarContext } from '@/app/components/CalendarProvider';
+import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 import Icon, { Icons } from '@/app/components/ui/Icon';
 import EventCard from '@/app/components/EventCard';
 
@@ -12,17 +12,17 @@ type DayProps = {
 }
 
 export default function Day({ date }: DayProps) {
-    const data = useCalendarContext();
-    if (!data) return;
+    const { calendar } = useCalendarContext();
+    if (!calendar) return;
 
-    const dayEvents = data.events.filter((event: Event) => (event.date === date));
+    const dayEvents = calendar.events.filter((event: Partial<Event>) => (event.date === date));
     const DATE = dayjs(date).format('MMMM D dddd, YYYY');
 
     return (
         <>
             <div className='flex items-center justify-between'>
                 <Link 
-                    href={`/app/${data.slug}`}
+                    href={`/app/${calendar.slug}`}
                     className='flex items-center justify-center gap-2 text-white cursor-pointer hover:opacity-65'
                 >
                     <Icon id={Icons.ANGLE_LEFT} />

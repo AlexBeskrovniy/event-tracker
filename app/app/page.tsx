@@ -1,19 +1,14 @@
 import Link from 'next/link';
-import { auth } from '@/lib/auth/server';
 import { getCalendars } from '@/lib/dal';
 import CreateCalendar from '../components/CreateCalendar';
 import Header from '@/app/components/Header';
 
 export default async function App() {
-    const { data: session } = await auth.getSession();
-
-    if (!session) return;
-
-    const calendars = await getCalendars(session.user.id);
+    const { calendars, user } = await getCalendars();
    
     return (
         <>
-        <Header user={session.user} />
+        <Header user={user} />
         { calendars.length > 0
             ? (
                 <ul>

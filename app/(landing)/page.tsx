@@ -3,9 +3,16 @@ import { auth } from '@/lib/auth/server';
 import Header from '../components/Header';
 
 export default async function Home() {
-    const { data: session } = await auth.getSession();
+    let session;
 
-    if (session) {
+    try {
+        const res = await auth.getSession();
+        session = res.data;
+    } catch (err) {
+        console.error('Session check failed', err);
+    }
+
+    if (session?.user) {
         redirect('/app/personal')
     };
 

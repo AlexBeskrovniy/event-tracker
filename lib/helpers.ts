@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { type DateRange } from '@/lib/types';
 
 // Normalize dayjs and native Date 0-based month value for visible parts of the app
 export function displayedMonth(month: number): number {
@@ -25,4 +26,16 @@ export function dateToNums(date: string): [number, number, number] | null {
         console.error(err)
         return null;
     }
+}
+
+export function getMonthRange(year: number, month: number): DateRange {
+    // month is 0-indexed so normalize it here using displayedMonth inside numsToDate (1 = January, 12 = December)
+    const start = numsToDate(year, month, 1);
+
+    const nextYear = month === 11 ? year + 1 : year;
+    const nextMonth = month === 11 ? 0 : month + 1;
+
+    const end = numsToDate(nextYear, nextMonth, 1);
+
+    return { start, end };
 }

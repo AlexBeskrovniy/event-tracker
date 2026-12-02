@@ -9,37 +9,45 @@ import Navigation from '@/app/components/Nav';
 import EventForm from '@/app/components/EventForm';
 import Dialog from '@/app/components/ui/Dialog';
 import Icon, { Icons } from '@/app/components/ui/Icon';
-import { useCalendarContext } from '@/app/components/CalendarProvider';
+import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 import { Event } from '@/db/schema';
 
-const initMonth = dayjs().month();
-const initYear = dayjs().year();
+// const initMonth = dayjs().month();
+// const initYear = dayjs().year();
 const initDay = dayjs().get('date');
 
-const formDefaultDate = numsToDate(initYear, initMonth, initDay);
+// const formDefaultDate = numsToDate(initYear, initMonth, initDay);
 
 export default function Month() {
-    const calendar = useCalendarContext();
-    if (!calendar) return;
+    const {
+        year,
+        month,
+        calendar,
+        isPending,
+        changeMonth
+    } = useCalendarContext();
 
-    const [month, setMonth] = useState<number>(initMonth);
-    const [year, setYear] = useState<number>(initYear);
+    // const [month, setMonth] = useState<number>(initMonth);
+    // const [year, setYear] = useState<number>(initYear);
     const [dialogOpen, setDialogOpen] = useState<boolean>(false);
+    const formDefaultDate = numsToDate(year, month, initDay);
 
-    const changeMonth = (dir: number) => {
-        if (month === 0 && dir === -1) {
-          setYear(year - 1);
-          setMonth(11);
-          return;
-        }
-    
-        if (month === 11 && dir === 1) {
-          setYear(year + 1);
-          setMonth(0);
-          return;
-        }
-        setMonth(month + dir);
-    }
+    // const changeMonth = (dir: number) => {
+    //     if (month === 0 && dir === -1) {
+    //       setYear(year - 1);
+    //       setMonth(11);
+    //       return;
+    //     }
+    //
+    //     if (month === 11 && dir === 1) {
+    //       setYear(year + 1);
+    //       setMonth(0);
+    //       return;
+    //     }
+    //     setMonth(month + dir);
+    // }
+
+    if (!calendar) return;
 
     const { events } = calendar;
     const DAYS_IN_MONTH = dayjs().month(month).daysInMonth();
@@ -49,7 +57,7 @@ export default function Month() {
 
     const dayCells = [];
     for (let i = 1; i <= DAYS_IN_MONTH; i++) {
-        const hasData = events.length > 0 && !!events.find((event: Event) => {;
+        const hasData = events.length > 0 && !!events.find((event: Partial<Event>) => {;
             const dayDisplayedDate = numsToDate(year, month, i);
             return event.date === dayDisplayedDate;
         });
@@ -70,13 +78,14 @@ export default function Month() {
             <h3 className='mb-8'>{ selectedMonthTitle }</h3>
             <h1>{ calendar.slug }</h1>
             <h1>{ calendar.user?.name }</h1>
+            {isPending && <h1>...Loading...</h1>}
             <div className='app-container'>
                 <WeekBar />
                 <div className='grid gap-1 grid-cols-7 grid-rows-6'>
                     { dayCells }
                 </div>
                 <div className='my-8'>
-                    <Navigation changeMonth={changeMonth} />
+                    <Navigation />
                 </div>
             </div>
 
