@@ -1,5 +1,4 @@
-import { createEvent, type ActionResponse } from '@/app/actions/events';
-import { useActionState } from 'react';
+import { useRef } from 'react';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 import FormButton from '@/app/components/ui/FormButton';
 
@@ -7,28 +6,24 @@ type EventFormProps = {
     defaultDate: string;
 }
 
-const initialState: ActionResponse = {
-  success: false,
-  message: '',
-  errors: undefined,
-}
-
 export default function EventForm({ defaultDate }: EventFormProps) {
-    const [state, formAction, isPending] = useActionState(createEvent, initialState);
-    const { calendar } = useCalendarContext();
+    const formRef = useRef<HTMLFormElement | null>(null);
+    const { calendar, addEventHandler, isPending } = useCalendarContext();
+
+    async function submitHandler(e: React.SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+        const formData = new FormData(formRef.current as HTMLFormElement)
+        await addEventHandler(formData)
+    }
 
     return (
         <div className='bg-(--background-contrast) px-4 py-6 my-auto w-[min(400px,90vw)] flex flex-col border rounded-lg'>
         <h1 className='text-2xl font-bold'>Add new event</h1>
             <form
-                action={formAction}
+                ref={formRef}
+                onSubmit={(e) => submitHandler(e)}
                 className='flex flex-col gap-10 my-8'
             >
-                {state.message && !state.success && (
-                    <div className="rounded-md px-3 py-2 text-sm text-red-500">
-                        {state.message}
-                    </div>
-                )}
                 
                 <fieldset
                     className='flex flex-col gap-4 text-start'
@@ -54,13 +49,6 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                                 defaultValue={defaultDate}
                                 required
                             />
-                            {state?.errors?.properties?.date && (
-                                state.errors?.properties?.date.errors?.map(error => (
-                                    <p key={'date-error'} id="date-error" className="text-sm text-red-500">
-                                        {error}
-                                    </p>
-                                ))
-                            )}
                         </div>
                     </div>
                     
@@ -73,13 +61,6 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                             aria-describedby='title-error'
                             required
                         />
-                        {state?.errors?.properties?.title && (
-                            state.errors?.properties?.title.errors?.map(error => (
-                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
-                                    {error}
-                                </p>
-                            ))
-                        )}
                     </div>
                     <div className='flex flex-col gap-2'>
                         <p className='text-sm opacity-80'>Priority</p>
@@ -118,13 +99,6 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                                 />
                             </div>
                         </div>
-                        {state?.errors?.properties?.priority && (
-                            state.errors?.properties?.priority.errors?.map(error => (
-                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
-                                    {error}
-                                </p>
-                            ))
-                        )}
                     </div>
                     <div className='flex flex-col gap-2'>
                         <label htmlFor='event-description'>Notes</label>
@@ -135,13 +109,6 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                             rows={5}
                         >
                         </textarea>
-                        {state?.errors?.properties?.description && (
-                            state.errors?.properties?.description.errors?.map(error => (
-                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
-                                    {error}
-                                </p>
-                            ))
-                        )}
                     </div>
                         
                     <input type="hidden" name="calendar_id" value={calendar?.id} />
@@ -152,3 +119,36 @@ export default function EventForm({ defaultDate }: EventFormProps) {
         </div>
     );
 }
+    // {state.message && !state.success && (
+    //     <div className="rounded-md px-3 py-2 text-sm text-red-500">
+    //         {state.message}
+    //     </div>
+    // )}
+                            // {state?.errors?.properties?.date && (
+                            //     state.errors?.properties?.date.errors?.map(error => (
+                            //         <p key={'date-error'} id="date-error" className="text-sm text-red-500">
+                            //             {error}
+                            //         </p>
+                            //     ))
+                            // )}
+                        // {state?.errors?.properties?.title && (
+                        //     state.errors?.properties?.title.errors?.map(error => (
+                        //         <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                        //             {error}
+                        //         </p>
+                        //     ))
+                        // )}
+                        // {state?.errors?.properties?.priority && (
+                        //     state.errors?.properties?.priority.errors?.map(error => (
+                        //         <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                        //             {error}
+                        //         </p>
+                        //     ))
+                        // )}
+                        // {state?.errors?.properties?.description && (
+                        //     state.errors?.properties?.description.errors?.map(error => (
+                        //         <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                        //             {error}
+                        //         </p>
+                        //     ))
+                        // )}

@@ -1,8 +1,11 @@
 import { cache } from 'react';
+import { cacheLife, cacheTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { db } from '@/db/drizzle';
+import { events } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
 import { type DateRange } from '@/lib/types';
+import { eq } from 'drizzle-orm';
 
 export type CalendarDTO = {
     id: string;
@@ -44,8 +47,6 @@ export async function requireSession() {
 }
 
 export async function getCalendars() {
-    //   'use cache'
-    //   cacheTag('issues')
     const session = await requireSession();
 
     try {
@@ -68,13 +69,14 @@ export async function getCalendars() {
     }
 }
 
-export async function getOneCalendar(slug: string, range: DateRange) {
-    const session = await requireSession();
-console.log(range)
+export async function getOneCalendar(userId: string, slug: string, range: DateRange) {
+    'use cache'
+    cacheTag('calendar');
+    cacheLife('minutes');
     try {
         const result: CalendarDTO = await db.query.calendars.findFirst({
             where: {
-                userId: session.user.id,
+                userId,
                 slug
             },
             columns: {
@@ -105,6 +107,20 @@ console.log(result);
     } catch (err) {
         console.error('Error finding calendar', err);
         throw new Error('Failed to fetch calendar');
+    }
+}
+
+export async function deleteOneEvent(eventId: string) {
+    'use cache'
+    cacheTag('calendar');
+    cacheLife('minutes');
+
+    try {
+        await db.delete(events).where(eq(events.id, eventId))
+
+    } catch (err) {
+        console.error('Error deleting event', err);
+        throw new Error('Failed to delete event');
     }
 }
 

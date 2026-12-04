@@ -1,9 +1,12 @@
 'use server'
 
+import { updateTag } from 'next/cache';
 import { z } from 'zod';
 import { db } from '@/db/drizzle';
 import { events, type Event } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
+import { type ActionResponse } from '@/lib/types';
+import { deleteOneEvent } from '@/lib/dal';
 
 const EventInputSchema = z
     .object({
@@ -17,19 +20,7 @@ const EventInputSchema = z
 
 export type EventInputData = z.infer<typeof EventInputSchema>;
 
-type ZodTreeifyErrors = {
-    errors: string[],
-    properties?: Record<string, { errors?: string[] }>
-}
-
-export type ActionResponse = {
-  success: boolean;
-  message: string;
-  errors?: ZodTreeifyErrors
-  error?: string;
-}
-
-export async function createEvent(_prevState: ActionResponse, formData: FormData): Promise<ActionResponse> {
+export async function createEvent(formData: FormData): Promise<ActionResponse> {
     try {
         const { data: session } = await auth.getSession();
         
@@ -68,6 +59,8 @@ export async function createEvent(_prevState: ActionResponse, formData: FormData
             calendarId: validatedData.calendarId
         })
 
+        updateTag('calendar');
+
         return {
             success: true,
             message: 'Succesfully created event'
@@ -77,8 +70,40 @@ export async function createEvent(_prevState: ActionResponse, formData: FormData
 
         return {
             success: false,
-            message: 'An error occured while creating the calendar',
+            message: 'An error occured while creating the event',
             error: 'Failed to create event'
         }
     }
+}
+
+export async function deleteEvent(eventId: string): Promise<ActionResponse> {
+    try {
+        const { data: session } = await auth.getSession();
+
+        if (!session?.user) {
+            return {
+                success: false,
+                message: 'Unauthorized access',
+                error: 'Unauthorized'
+            }
+        }
+
+        await deleteOneEvent(eventId);
+        updateTag('calendar');
+
+        return {
+            success: true,
+            message: 'Succesfully removed event'
+        }
+        
+    } catch (err) {
+        console.error(err)
+
+        return {
+            success: false,
+            message: 'An error occured while creating the event',
+            error: 'Failed to create event'
+        }
+    }
+
 }

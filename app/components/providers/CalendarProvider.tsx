@@ -2,6 +2,7 @@
 
 import { useState, createContext, useContext, useTransition, type PropsWithChildren } from "react";
 import { getCurrentMonthData } from "@/app/actions/calendars";
+import { deleteEvent, createEvent } from "@/app/actions/events";
 import { type CalendarDTO } from '@/lib/dal';
 import { ChangeMonthFunc } from "@/lib/types";
 
@@ -11,6 +12,8 @@ type CalendarContextType = {
     calendar: CalendarDTO;
     isPending: boolean;
     changeMonth: ChangeMonthFunc;
+    deleteEventHandler: any;
+    addEventHandler: any;
 }
 
 type CalendarContextProps = {
@@ -54,17 +57,62 @@ export default function CalendarProvider({ slug, initialData, defaultMonth, defa
         setMonth(nextMonth);
 
         startTransition(async () => {
-          const { calendar: updatedData } = await getCurrentMonthData(slug, nextYear, nextMonth);
-          setCalendar(updatedData);
+            try {
+                const {calendar: updatedData} =  await getCurrentMonthData(slug, nextYear, nextMonth);
+                setCalendar(updatedData);
+            
+            } catch (err) {
+                console.error(err)
+            }
         });
     }
-    return (
+
+    const addEventHandler = async (formData: FormData) => {
+        startTransition(async () => {
+            try {
+                const result = await createEvent(formData);
+
+                if (!result.success) {
+                    throw new Error(result.error || 'Failed to create event')
+                }
+
+                const {calendar: updatedData} =  await getCurrentMonthData(slug, year, month);
+                setCalendar(updatedData);
+
+            } catch (err) {
+                console.error(err);
+            }
+        })
+    }
+
+    const deleteEventHandler = async (id: string) => {
+        startTransition(async () => {
+            try {
+                const result = await deleteEvent(id)
+
+                if (!result.success) {
+                    throw new Error(result.error || 'Failed to delete event')
+                }
+                
+                const {calendar: updatedData} =  await getCurrentMonthData(slug, year, month);
+                setCalendar(updatedData);
+            
+            } catch (err) {
+                console.error(err)
+            }
+        });
+
+    }
+
+    return ( 
         <CalendarContext value={{
             year,
             month,
-            calendar,
+            calendar: calendar,
             isPending,
-            changeMonth
+            changeMonth,
+            deleteEventHandler,
+            addEventHandler
         }}>
             { children }
         </CalendarContext>

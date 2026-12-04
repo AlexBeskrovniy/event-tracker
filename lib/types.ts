@@ -7,4 +7,15 @@ export type DateRange = {
 
 export type ChangeMonthFunc = (dir: 1 | -1) => void;
 
-// type ActionResponse = {}
+type ZodTreeifyErrors = {
+    errors: string[],
+    properties?: Record<string, { errors?: string[] }>
+}
+
+export type ActionResponse = {
+  success: boolean;
+  message: string;
+  errors?: ZodTreeifyErrors
+  error?: string;
+}
+

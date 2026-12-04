@@ -1,9 +1,10 @@
 'use server'
 
+import { updateTag } from 'next/cache';
 import { db } from '@/db/drizzle';
 import { calendars, type Calendar } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
-import { getOneCalendar, type CalendarDTO } from '@/lib/dal';
+import { requireSession, getOneCalendar, type CalendarDTO } from '@/lib/dal';
 import { getMonthRange } from '@/lib/helpers';
 
 export type ActionResponse = {
@@ -14,8 +15,9 @@ export type ActionResponse = {
 }
 
 export async function getCurrentMonthData(slug: string, year: number, month: number): Promise<ActionResponse & { calendar?: CalendarDTO }> {
+    const session = await requireSession();
     const range = getMonthRange(year, month);
-    const data = await getOneCalendar(slug, range);
+    const data = await getOneCalendar(session.user.id, slug, range);
 
     if (!data) {
         return {
@@ -24,6 +26,8 @@ export async function getCurrentMonthData(slug: string, year: number, month: num
             error: 'An error occured during fetching data'
         }
     }
+
+    updateTag('calendar');
 
     return {
         success: true,
