@@ -12,6 +12,7 @@ export type CalendarDTO = {
     user: {
         name: string;
         email: string;
+        image: string | null;
     } | null;
     events: {
         id: string;
@@ -84,7 +85,8 @@ console.log(range)
                 user: {
                     columns: {
                         name: true,
-                        email: true
+                        email: true,
+                        image: true
                     }
                 },
                 events: {

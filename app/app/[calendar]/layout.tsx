@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+import { io } from 'next/cache';
 import { PropsWithChildren } from "react";
 import { notFound } from 'next/navigation';
 import { getOneCalendar } from '@/lib/dal';
@@ -8,15 +9,18 @@ import Header from '@/app/components/Header';
 
 
 export default async function CalendarLayout({ params, children }: PropsWithChildren & { params: Promise<{calendar: string}> }) {
+    const { calendar } = await params;
+
+    await io();
     const initYear = dayjs().year();
     const initMonth = dayjs().month();
 
-    const { calendar } = await params;
     const currentCalendar = await getOneCalendar(calendar, getMonthRange(initYear, initMonth));
 
     if (!currentCalendar) {
         notFound();
-    } 
+    };
+
     return (
         <CalendarProvider
             slug={calendar}

@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
         <body className='min-h-full'>
             <IconsSprite />
-            <div className='min-h-screen my-0 mx-auto text-center flex flex-col'>
+            <div className='min-h-screen my-0 mx-auto text-center'>
               {children}
             </div>
         </body>

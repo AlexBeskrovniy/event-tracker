@@ -3,9 +3,10 @@
 import dayjs from 'dayjs';
 import Link from 'next/link';
 import { Event } from '@/db/schema';
-import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 import Icon, { Icons } from '@/app/components/ui/Icon';
 import EventCard from '@/app/components/EventCard';
+import EventFormModal from '@/app/components/EventFormModal';
+import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 
 type DayProps = {
     date: string;
@@ -39,20 +40,9 @@ export default function Day({ date }: DayProps) {
                     <h1>No data</h1>
                 )}
             </div>
+
+            <EventFormModal formDefaultDate={date} />
         </>
     );
 }
-
-
-
-
-
-    // useEffect(() => {
-    //     const updatedFormDefaultDate = dateInputValueFormater(Number(year), Number(month), Number(day))
-    //     setFormDefaultDate(updatedFormDefaultDate);
-    //
-    //     return () => {
-    //         setFormDefaultDate(initFormDefaultDate);
-    //     }
-    // }, [year, month, day]);
 

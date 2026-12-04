@@ -7,7 +7,7 @@ type HeaderProps = {
 
 export default function Header({ user }: HeaderProps) {
     return (
-        <header className='app-container flex-between'>
+        <header className='flex-between py-4'>
             {user ? (
                 <>
                    <div className="h-8 w-8 rounded-full shrink-0 overflow-hidden">

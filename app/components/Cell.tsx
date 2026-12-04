@@ -18,23 +18,23 @@ interface CellCustomCSSProps extends CSSProperties {
 }
 
 export default function Cell({ day, month, year, isToday, hasData }: CellProps) {
-    const activeClass = isToday ? 'active' : '';
-    const filledClass = hasData ? 'filled': '';
+    const activeClass = isToday ? 'cell--active' : '';
+    const filledClass = hasData ? 'cell--filled': '';
     
     const dayObj = new Date(year, month, day);
 
     const dayIndex = dayjs(dayObj).day();
     // Handling 'Sunday' and 'Saturday'
-    const holidayClass = dayIndex === 6 || dayIndex === 0 ? 'holiday' : '';
+    const holidayClass = dayIndex === 6 || dayIndex === 0 ? 'cell--holiday' : '';
     
     // || 7 - because of 'Sunday' dayjs index === 0
     const monthFirstDayPosition = day === 1 ? dayIndex || 7 : null;
     
-    const classMods = `${holidayClass} ${activeClass} ${filledClass}`;
+    const classes = `cell ${holidayClass} ${activeClass} ${filledClass}`;
 
     return (
         <div
-            className={`relative bg-(--background-contrast) text-white place-items-center py-4 cursor-pointer hover:bg-(--background-highlight) first:col-start-(--grid-start-position) ${classMods}`}
+            className={`relative text-white place-items-center py-4 cursor-pointer first:col-start-(--grid-start-position) ${classes}`}
             style={monthFirstDayPosition ? {'--grid-start-position': monthFirstDayPosition} as CellCustomCSSProps : {}}>
             <Link href={`/app/personal/${numsToDate(year, month, day)}`} className='abs-full'></Link>
             <span>{day}</span>

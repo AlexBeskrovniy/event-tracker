@@ -2,7 +2,7 @@ import { PropsWithChildren } from 'react';
 
 export default function AppLayout({ children }: PropsWithChildren) {
     return (
-        <div className=''>
+        <div className='app-container'>
             { children }
         </div>
     )

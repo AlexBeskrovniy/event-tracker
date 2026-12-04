@@ -1,7 +1,7 @@
 import Icon, { Icons } from '@/app/components/ui/Icon';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 
-export default function Navigation () {
+export default function MonthSwitcher () {
     const { changeMonth, isPending } = useCalendarContext();
 
     return (

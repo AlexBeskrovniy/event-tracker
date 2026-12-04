@@ -82,8 +82,15 @@
 }
 
 /* It must not a part of global styles (Cell component class mods) */
-/* @layer components { */
-    .holiday {
+@layer components {
+    .cell {
+        background-color: var(--background-contrast);
+
+        &:hover {
+            background-color: var(--background-highlight)
+        }
+    }
+    .cell--holiday {
         background-color: oklch(from var(--background) calc(l + 0.05) c h);
 
         &:hover {
@@ -91,11 +98,11 @@
         }
     }
 
-    .active {
+    .cell--active {
         background-color: var(--accent);
     }
 
-    .filled {
+    .cell--filled {
         &::after {
             content: "";
             position: absolute;
@@ -107,7 +114,7 @@
             border-radius: 50%;
         }
     }
-/* } */
+}
 
 /* Utils */
 @utility app-container {

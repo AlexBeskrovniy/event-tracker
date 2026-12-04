@@ -1,22 +1,15 @@
 'use client'
 
 import dayjs from 'dayjs'
-import { useState } from 'react';
+import { Event } from '@/db/schema';
 import { numsToDate } from '@/lib/helpers';
 import Cell from '@/app/components/Cell';
 import WeekBar from '@/app/components/WeekBar';
-import Navigation from '@/app/components/Nav';
-import EventForm from '@/app/components/EventForm';
-import Dialog from '@/app/components/ui/Dialog';
-import Icon, { Icons } from '@/app/components/ui/Icon';
+import MonthSwitcher from '@/app/components/MonthSwitcher';
+import EventFormModal from '@/app/components/EventFormModal';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
-import { Event } from '@/db/schema';
 
-// const initMonth = dayjs().month();
-// const initYear = dayjs().year();
 const initDay = dayjs().get('date');
-
-// const formDefaultDate = numsToDate(initYear, initMonth, initDay);
 
 export default function Month() {
     const {
@@ -24,28 +17,9 @@ export default function Month() {
         month,
         calendar,
         isPending,
-        changeMonth
     } = useCalendarContext();
 
-    // const [month, setMonth] = useState<number>(initMonth);
-    // const [year, setYear] = useState<number>(initYear);
-    const [dialogOpen, setDialogOpen] = useState<boolean>(false);
     const formDefaultDate = numsToDate(year, month, initDay);
-
-    // const changeMonth = (dir: number) => {
-    //     if (month === 0 && dir === -1) {
-    //       setYear(year - 1);
-    //       setMonth(11);
-    //       return;
-    //     }
-    //
-    //     if (month === 11 && dir === 1) {
-    //       setYear(year + 1);
-    //       setMonth(0);
-    //       return;
-    //     }
-    //     setMonth(month + dir);
-    // }
 
     if (!calendar) return;
 
@@ -75,29 +49,18 @@ export default function Month() {
 
     return (
         <>
+            <h1>{ calendar.user?.name } - { calendar.slug } calendar</h1>
             <h3 className='mb-8'>{ selectedMonthTitle }</h3>
-            <h1>{ calendar.slug }</h1>
-            <h1>{ calendar.user?.name }</h1>
             {isPending && <h1>...Loading...</h1>}
-            <div className='app-container'>
                 <WeekBar />
                 <div className='grid gap-1 grid-cols-7 grid-rows-6'>
                     { dayCells }
                 </div>
                 <div className='my-8'>
-                    <Navigation />
+                    <MonthSwitcher />
                 </div>
-            </div>
 
-            <button
-                className='size-12 bg-(--accent) flex-center mx-auto cursor-pointer fixed bottom-0 w-full'
-                onClick={() => setDialogOpen(true)}
-            >
-                <Icon id={Icons.PLUS} />
-            </button>
-            <Dialog isOpen={dialogOpen} setOpen={setDialogOpen} closeBtn>
-                <EventForm defaultDate={formDefaultDate} />
-            </Dialog>
+                <EventFormModal formDefaultDate={formDefaultDate} />
         </>
     );
 }
