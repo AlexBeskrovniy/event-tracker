@@ -9,12 +9,14 @@ import EventFormModal from '@/app/components/EventFormModal';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 
 type DayProps = {
-    date: string;
+    monthParam: string;
+    dayParam: string;
 }
 
-export default function Day({ date }: DayProps) {
+export default function Day({ monthParam, dayParam }: DayProps) {
     const { calendar } = useCalendarContext();
     if (!calendar) return;
+    const date = `${monthParam}-${dayParam}`
 
     const dayEvents = calendar.events.filter((event: Partial<Event>) => (event.date === date));
     const DATE = dayjs(date).format('MMMM D dddd, YYYY');
@@ -23,7 +25,7 @@ export default function Day({ date }: DayProps) {
         <>
             <div className='flex items-center justify-between'>
                 <Link 
-                    href={`/app/${calendar.slug}`}
+                    href={`/app/${calendar.slug}/${monthParam}`}
                     className='flex items-center justify-center gap-2 text-white cursor-pointer hover:opacity-65'
                 >
                     <Icon id={Icons.ANGLE_LEFT} />

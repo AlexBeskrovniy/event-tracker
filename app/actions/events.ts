@@ -6,7 +6,7 @@ import { db } from '@/db/drizzle';
 import { events, type Event } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
 import { type ActionResponse } from '@/lib/types';
-import { deleteOneEvent } from '@/lib/dal';
+import { deleteOneEvent, updateOneEvent } from '@/lib/dal';
 
 const EventInputSchema = z
     .object({
@@ -101,8 +101,40 @@ export async function deleteEvent(eventId: string): Promise<ActionResponse> {
 
         return {
             success: false,
-            message: 'An error occured while creating the event',
-            error: 'Failed to create event'
+            message: 'An error occured while deleting the event',
+            error: 'Failed to delete event'
+        }
+    }
+
+}
+
+export async function completeEvent(eventId: string, status: boolean): Promise<ActionResponse> {
+    try {
+        const { data: session } = await auth.getSession();
+
+        if (!session?.user) {
+            return {
+                success: false,
+                message: 'Unauthorized access',
+                error: 'Unauthorized'
+            }
+        }
+
+        await updateOneEvent(eventId, { completed: status });
+        updateTag('calendar');
+
+        return {
+            success: true,
+            message: 'Succesfully updated event'
+        }
+        
+    } catch (err) {
+        console.error(err)
+
+        return {
+            success: false,
+            message: 'An error occured while updating the event',
+            error: 'Failed to update event'
         }
     }
 

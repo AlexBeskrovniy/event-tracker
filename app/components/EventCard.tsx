@@ -1,7 +1,8 @@
+import { useTransition } from 'react';
 import { type Event } from '@/db/schema';
+import { deleteEvent, completeEvent } from '@/app/actions/events';
 import Icon, { Icons } from '@/app/components/ui/Icon';
-import Badge from './PriorityBadge';
-import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
+import Badge from '@/app/components/PriorityBadge';
 
 type EventCardProps = {
     event: Omit<Event, 'createdAt' | 'updatedAt'>
@@ -9,7 +10,35 @@ type EventCardProps = {
 
 
 export default function EventCard({ event }: EventCardProps) {
-    const { deleteEventHandler, isPending } = useCalendarContext();
+    const [isPending, startTransition] = useTransition();
+
+    async function handleDelete(id: string) {
+        startTransition(async () => {
+            try {
+                const result = await deleteEvent(id)
+
+                if (!result.success) {
+                    throw new Error(result.error || 'Failed to delete event')
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        })
+    }
+
+    async function handleComplete(id: string, status: boolean) {
+        startTransition(async () => {
+            try {
+                const result = await completeEvent(id, status);
+                
+                if (!result.success) {
+                    throw new Error(result.error || 'Failed to complete event')
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        })
+    }
 
     return (
         <div className='relative bg-(--background-contrast) text-(--text-color) border border-white p-4'>
@@ -23,13 +52,18 @@ export default function EventCard({ event }: EventCardProps) {
                 {event.description || 'No notes'}
             </div>
             <div className='flex-between mt-2'>
-                <div className='flex-center size-8 bg-(--background-highlight) rounded-full cursor-pointer'>
-                    <input type="checkbox" defaultChecked={event.completed} hidden />
+                <label className='flex-center size-8 bg-(--background-highlight) rounded-full cursor-pointer'>
+                    <input
+                        type="checkbox"
+                        defaultChecked={event.completed}
+                        onChange={() => handleComplete(event.id, !event.completed)}
+                        hidden
+                    />
                     {event.completed && <Icon id={Icons.CHECK} />}
-                </div>
+                </label>
                 <button
                     className='flex-center size-8 bg-(--background-highlight) rounded-full cursor-pointer'
-                    onClick={() => deleteEventHandler(event.id)}
+                    onClick={() => handleDelete(event.id)}
                     disabled={isPending}
                 >
                     <Icon id={Icons.BIN} />

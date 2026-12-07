@@ -5,8 +5,6 @@ export type DateRange = {
     end: string;
 }
 
-export type ChangeMonthFunc = (dir: 1 | -1) => void;
-
 type ZodTreeifyErrors = {
     errors: string[],
     properties?: Record<string, { errors?: string[] }>

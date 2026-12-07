@@ -16,7 +16,6 @@ export default function Month() {
         year,
         month,
         calendar,
-        isPending,
     } = useCalendarContext();
 
     const formDefaultDate = numsToDate(year, month, initDay);
@@ -42,6 +41,7 @@ export default function Month() {
                 day={i}
                 month={month}
                 year={year}
+                calendar={calendar.slug}
                 isToday={i === TODAY && isCurrentMonthAndYear}
                 hasData={hasData}
             />);
@@ -51,16 +51,15 @@ export default function Month() {
         <>
             <h1>{ calendar.user?.name } - { calendar.slug } calendar</h1>
             <h3 className='mb-8'>{ selectedMonthTitle }</h3>
-            {isPending && <h1>...Loading...</h1>}
-                <WeekBar />
-                <div className='grid gap-1 grid-cols-7 grid-rows-6'>
-                    { dayCells }
-                </div>
-                <div className='my-8'>
-                    <MonthSwitcher />
-                </div>
+            <WeekBar />
+            <div className='grid gap-1 grid-cols-7 grid-rows-6'>
+                { dayCells }
+            </div>
+            <div className='my-8'>
+                <MonthSwitcher />
+            </div>
 
-                <EventFormModal formDefaultDate={formDefaultDate} />
+            <EventFormModal formDefaultDate={formDefaultDate} />
         </>
     );
 }

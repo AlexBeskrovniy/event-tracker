@@ -2,7 +2,7 @@ import { cache } from 'react';
 import { cacheLife, cacheTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { db } from '@/db/drizzle';
-import { events } from '@/db/schema';
+import { type Event, events } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
 import { type DateRange } from '@/lib/types';
 import { eq } from 'drizzle-orm';
@@ -17,17 +17,7 @@ export type CalendarDTO = {
         email: string;
         image: string | null;
     } | null;
-    events: {
-        id: string;
-        date: string;
-        // createdAt: Date;
-        // updatedAt: Date;
-        title: string;
-        completed: boolean;
-        description: string | null;
-        priority: "low" | "medium" | "high";
-        calendarId: string;
-    }[];
+    events: Omit<Event, 'createdAt' | 'updatedAt'>[];
 } | undefined
 
 export const verifySession = cache(async () => {
@@ -101,7 +91,7 @@ export async function getOneCalendar(userId: string, slug: string, range: DateRa
                 }
             }
         })
-console.log(result);
+        console.log(result);
         return result;
         
     } catch (err) {
@@ -121,6 +111,20 @@ export async function deleteOneEvent(eventId: string) {
     } catch (err) {
         console.error('Error deleting event', err);
         throw new Error('Failed to delete event');
+    }
+}
+
+export async function updateOneEvent(eventId: string, data: Partial<Event>) {
+    'use cache'
+    cacheTag('calendar');
+    cacheLife('minutes');
+
+    try {
+        await db.update(events).set({...data}).where(eq(events.id, eventId))
+
+    } catch (err) {
+        console.error('Error deleting event', err);
+        throw new Error('Failed to update event');
     }
 }
 

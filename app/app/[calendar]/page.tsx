@@ -1,5 +1,20 @@
-import Month from '@/app/components/Month';
+import { Suspense } from 'react'
+import { redirect } from 'next/navigation'
+import { getCurrentMonthParam } from '@/lib/helpers'
 
-export default async function CalendarPage() {
-    return (<Month />);
+type Props = {
+    params: Promise<{ calendar: string }>
+}
+
+export default function CalendarPage({ params }: Props) {
+    return (
+        <Suspense fallback={null}>
+            <RedirectToCurrentMonth params={params} />
+        </Suspense>
+    )
+}
+
+async function RedirectToCurrentMonth({ params }: Props): Promise<null> {
+    const { calendar } = await params
+    redirect(`/app/${calendar}/${getCurrentMonthParam()}`)
 }

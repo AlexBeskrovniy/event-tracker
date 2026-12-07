@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import dayjs from 'dayjs';
 import { type DateRange } from '@/lib/types';
 
 // Normalize dayjs and native Date 0-based month value for visible parts of the app
@@ -15,27 +15,25 @@ export function numsToDate(y: number, m: number, d: number, fixMonthToDisplay: b
 }
 
 // Receives date string YYYY-MM-DD
-export function dateToNums(date: string): [number, number, number] | null {
-    const isoDate = z.iso.date();
-    try {
-        isoDate.parse(date);
-        const [y, m, d] = date.split('-');
-        
-        return [Number(y), Number(m), Number(d)];
-    } catch (err) {
-        console.error(err)
-        return null;
-    }
+export function dateToNums(date: string): number[] {
+    return date.split('-').map(Number);
 }
 
 export function getMonthRange(year: number, month: number): DateRange {
-    // month is 0-indexed so normalize it here using displayedMonth inside numsToDate (1 = January, 12 = December)
-    const start = numsToDate(year, month, 1);
+    // Receives 1-index based month
+    const start = numsToDate(year, month, 1, false);
 
-    const nextYear = month === 11 ? year + 1 : year;
-    const nextMonth = month === 11 ? 0 : month + 1;
+    const nextYear = month === 12 ? year + 1 : year;
+    const nextMonth = month === 12 ? 1 : month + 1;
 
-    const end = numsToDate(nextYear, nextMonth, 1);
+    const end = numsToDate(nextYear, nextMonth, 1, false);
 
     return { start, end };
+}
+
+export function getCurrentMonthParam() {
+    const initYear = dayjs().year();
+    const initMonth = dayjs().month();
+
+    return `${initYear}-${displayedMonth(initMonth).toString().padStart(2, '0')}`
 }

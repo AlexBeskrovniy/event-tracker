@@ -1,0 +1,43 @@
+import { type PropsWithChildren, Suspense } from "react";
+import { notFound } from 'next/navigation';
+import { requireSession, getOneCalendar } from '@/lib/dal';
+import { dateToNums, getMonthRange } from '@/lib/helpers';
+import CalendarProvider from "@/app/components/providers/CalendarProvider";
+import Header from '@/app/components/Header';
+
+type CalendarLayoutProps = PropsWithChildren & { params: Promise<{calendar: string, month: string}> }
+
+export default async function CalendarLayout({ params, children }: CalendarLayoutProps) {
+    return (
+        <Suspense fallback={<div>...Month data loading...</div>}>
+            <CalendarLoader params={params}>
+                { children }
+            </CalendarLoader>
+        </Suspense>
+    )
+}
+
+async function CalendarLoader({ params, children }: CalendarLayoutProps) {
+    const { calendar, month } = await params;
+
+    const [initYear, initMonth] = dateToNums(month)
+    const session = await requireSession();
+
+    const currentCalendar = await getOneCalendar(session.user.id, calendar, getMonthRange(initYear, initMonth));
+
+    if (!currentCalendar) {
+        notFound();
+    };
+
+    return (
+        <CalendarProvider
+            slug={calendar}
+            defaultYear={initYear}
+            defaultMonth={initMonth - 1}
+            initialData={currentCalendar}
+        >
+            <Header user={currentCalendar.user} />
+            { children }
+        </CalendarProvider>
+    );
+}
