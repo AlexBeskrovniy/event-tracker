@@ -12,56 +12,76 @@
     --color-warn: yellow;
 }
 
-/* @theme { */
-/* Dark Surfaces + Interactive States */
-/*   --color-surface-base: #0F1115; */
-/*   --color-surface-base-hover: #15181E; */
-/**/
-/*   --color-surface-elevated: #181B20; */
-/*   --color-surface-elevated-hover: #1F232A; */
-/**/
-/*   --color-surface-card: #22262E; */
-/*   --color-surface-card-hover: #2A2F39; */
-/*   --color-surface-card-active: #323844; */
-/**/
-/*  Grid, Borders & Focus Rings */
-/*   --color-grid: #2E3440; */
-/*   --color-grid-hover: #3B4252; */
-/*   --color-focus-ring: #60A5FA; */
-/**/
-/*   Typography */
-/*   --color-content-primary: #F3F4F6; */
-/*   --color-content-secondary: #9CA3AF; */
-/*   --color-content-muted: #6B7280; */
-/**/
-/*   Primary Accent + States */
-/*   --color-accent: #3B82F6; */
-/*   --color-accent-hover: #2563EB; */
-/*   --color-accent-active: #1D4ED8; */
-/*   --color-accent-subtle: color-mix(in srgb, #3B82F6 15%, transparent); */
-/**/
-/*   Semantic Status + States */
-/*   --color-status-time: #EF4444; */
-/**/
-/*   --color-status-success: #10B981; */
-/*   --color-status-success-hover: #059669; */
-/**/
-/*   --color-status-warning: #F59E0B; */
-/*   --color-status-warning-hover: #D97706; */
-/* } */
+@theme {
+    /* Основные цвета тёмной темы */
+    --color-bg: #0e1014;
+    --color-surface: #151820;
+    --color-card: #1b1f29;
+    --color-card-done: #161922;
+    --color-hover: #232836;
+
+    --color-border: #262b38;
+    --color-border-hover: #363d4f;
+    --color-checkbox-border: #4b5563;
+
+    --color-foreground: #f3f4f6;
+    --color-muted: #9ca3af;
+
+    /* Акценты */
+    --color-accent: #10b981;
+    --color-accent-soft: rgba(16, 185, 129, 0.18);
+    --color-danger: #f87171;
+    --color-danger-soft: rgba(248, 113, 113, 0.14);
+
+    /* Priority-бейджи */
+    --color-prio-low-bg: rgba(148, 163, 184, 0.14);
+    --color-prio-low-text: #cbd5e1;
+    --color-prio-low-dot: #94a3b8;
+
+    --color-prio-medium-bg: rgba(245, 158, 11, 0.16);
+    --color-prio-medium-text: #fbbf24;
+    --color-prio-medium-dot: #f59e0b;
+
+    --color-prio-high-bg: rgba(239, 68, 68, 0.18);
+    --color-prio-high-text: #fca5a5;
+    --color-prio-high-dot: #f87171;
+
+    /* Тени */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-card-hover: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+    /* Анимация галочки */
+    --animate-check-pop: check-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    /* Шрифт (подключается через next/font/google в layout.tsx) */
+    --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@keyframes check-pop {
+    0% {
+        transform: scale(0.82);
+    }
+    55% {
+        transform: scale(1.12);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
 @layer base {
+    html {
+        color-scheme: dark;
+    }
+
     body {
-      background: var(--background);
-      color: var(--foreground);
-      font-family: Arial, Helvetica, sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
 
     label {
