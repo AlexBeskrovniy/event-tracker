@@ -44,6 +44,12 @@ export default function CreateCalendar({ def }: CreateCalendarProps) {
     } 
 
     return (
-        <button onClick={handleCreateCalendar} disabled={isPending}>Create your first calendar</button>
+        <button
+            className='bg-accent text-foreground'
+            onClick={handleCreateCalendar} 
+            disabled={isPending}
+        >
+            Create your first calendar
+        </button>
     );
 }

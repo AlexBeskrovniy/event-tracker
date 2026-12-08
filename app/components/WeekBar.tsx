@@ -6,7 +6,7 @@ export default () => {
     return (
         <div className='grid gap-1 grid-cols-7 pb-1'>
             { days.map(day => (
-                <div className='bg-(--background-highlight) text-white opacity-65 py-4' key={day}>
+                <div className='bg-accent text-foreground opacity-65 py-4' key={day}>
                     { day }
                 </div>
             )) }

@@ -13,7 +13,7 @@ export default function EventFormModal({ formDefaultDate }: EventFormModalProps)
     return (
         <>
             <button
-                className='h-12 w-full bg-(--accent) flex-center mx-auto cursor-pointer fixed left-0 bottom-0'
+                className='h-12 w-full bg-accent text-foreground flex-center mx-auto cursor-pointer fixed left-0 bottom-0'
                 onClick={() => setDialogOpen(true)}
             >
                 <Icon id={Icons.PLUS} />

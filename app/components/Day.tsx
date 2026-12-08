@@ -26,7 +26,7 @@ export default function Day({ monthParam, dayParam }: DayProps) {
             <div className='flex items-center justify-between'>
                 <Link 
                     href={`/app/${calendar.slug}/${monthParam}`}
-                    className='flex items-center justify-center gap-2 text-white cursor-pointer hover:opacity-65'
+                    className='flex items-center justify-center gap-2 text-foreground cursor-pointer hover:opacity-65'
                 >
                     <Icon id={Icons.ANGLE_LEFT} />
                     Back

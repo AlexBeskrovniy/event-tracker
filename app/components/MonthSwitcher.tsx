@@ -11,15 +11,15 @@ export default function MonthSwitcher () {
     const prev = currentMonthDisplay === 1 ? { y: year - 1, m: 12 } : { y: year, m: currentMonthDisplay - 1 };
     const next = currentMonthDisplay === 12 ? { y: year + 1, m: 1 } : { y: year, m: currentMonthDisplay + 1 };
     return (
-        <div className='flex justify-between'>
+        <div className='flex-between'>
             <Link
-                className='flex items-center justify-center text-white bg-(--accent) rounded-full cursor-pointer w-12 h-12'
+                className='flex-center bg-accent text-foreground rounded-full cursor-pointer size-12'
                 href={`/app/${calendar?.slug}/${prev.y}-${prev.m}`}
             >
                 <Icon id={Icons.DOUBLE_ANGLE_LEFT}/>
             </Link>
             <Link
-                className='flex items-center justify-center text-white bg-(--accent) rounded-full cursor-pointer w-12 h-12' 
+                className='flex-center bg-accent text-foreground rounded-full cursor-pointer size-12' 
                 href={`/app/${calendar?.slug}/${next.y}-${next.m}`}
             >
                 <Icon id={Icons.DOUBLE_ANGLE_RIGHT}/>

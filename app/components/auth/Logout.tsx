@@ -3,5 +3,12 @@
 import { signOut } from '@/app/actions/auth';
 
 export default function Logout() {
-    return (<button onClick={signOut}>Log Out</button>);
+    return (
+        <button
+            className='bg-accent'
+            onClick={signOut}
+        >
+            Log Out
+        </button>
+    );
 } 

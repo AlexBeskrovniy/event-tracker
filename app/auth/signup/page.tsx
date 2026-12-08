@@ -15,7 +15,7 @@ const initialState: ActionResponse = {
 export default function SignUpPage() {
     const [state, formAction, isPending] = useActionState<ActionResponse, FormData>(signUpWithEmail, initialState);
     return (
-        <div className='bg-(--background-contrast) px-4 py-6 my-auto flex flex-col w-full border rounded-lg'>
+        <div className='bg-surface px-4 py-6 my-auto flex flex-col w-full border rounded-lg'>
             <h1 className='text-2xl font-bold'>Create an account</h1>
             <p className='text-sm opacity-65'>Some slogan here</p>
             <form
@@ -23,7 +23,7 @@ export default function SignUpPage() {
                 className='flex flex-col gap-10 my-8'
             >
                 {state.message && !state.success && (
-                    <div className="rounded-md px-3 py-2 text-sm text-red-500">
+                    <div className="rounded-md px-3 py-2 text-sm text-danger">
                         {state.message}
                     </div>
                 )}
@@ -40,7 +40,7 @@ export default function SignUpPage() {
                         />
                         {state?.errors?.properties?.name && (
                             state.errors?.properties?.name.errors?.map(error => (
-                                <p key={'name-error'} id="name-error" className="text-sm text-red-500">
+                                <p key={'name-error'} id="name-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
@@ -59,7 +59,7 @@ export default function SignUpPage() {
                         />
                         {state?.errors?.properties?.email && (
                             state.errors?.properties?.email.errors?.map(error => (
-                                <p key={'email-error'} id="email-error" className="text-sm text-red-500">
+                                <p key={'email-error'} id="email-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
@@ -78,7 +78,7 @@ export default function SignUpPage() {
                         />
                         {state?.errors?.properties?.password && (
                             state.errors?.properties?.password.errors?.map(error => (
-                                <p key={'password-error'} id="password-error" className="text-sm text-red-500">
+                                <p key={'password-error'} id="password-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
@@ -97,7 +97,7 @@ export default function SignUpPage() {
                         />
                         {state?.errors?.properties?.confirmPassword && (
                             state.errors?.properties?.confirmPassword.errors?.map(error => (
-                                <p key={'password-confirm-error'} id="password-confirm-error" className="text-sm text-red-500">
+                                <p key={'password-confirm-error'} id="password-confirm-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
@@ -106,7 +106,7 @@ export default function SignUpPage() {
                 </div>
 
                 {state?.error && (
-                    <div className="rounded-md px-3 py-2 text-sm text-red-500">
+                    <div className="rounded-md px-3 py-2 text-sm text-danger">
                         {state.error}
                     </div>
                 )}

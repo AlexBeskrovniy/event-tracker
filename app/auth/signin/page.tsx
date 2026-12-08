@@ -16,7 +16,7 @@ export default function SignInPage() {
     const [state, formAction, isPending] = useActionState(signUpWithEmail, initialState);
 
     return (
-        <div className='bg-(--background-contrast) px-4 py-6 my-auto flex flex-col w-full border rounded-lg'>
+        <div className='bg-surface px-4 py-6 my-auto flex flex-col w-full border rounded-lg'>
             <h1 className='text-2xl font-bold'>Welcome back</h1>
             <p className='text-sm opacity-65'>Some slogan here</p>
             <form
@@ -24,7 +24,7 @@ export default function SignInPage() {
                 className='flex flex-col gap-10 my-8'
             >
                 {state.message && !state.success && (
-                    <div className="rounded-md px-3 py-2 text-sm text-red-500">
+                    <div className="rounded-md px-3 py-2 text-sm text-danger">
                         {state.message}
                     </div>
                 )}
@@ -41,7 +41,7 @@ export default function SignInPage() {
                         />
                         {state?.errors?.properties?.email && (
                             state.errors?.properties?.email.errors?.map(error => (
-                                <p key={'email-error'} id="email-error" className="text-sm text-red-500">
+                                <p key={'email-error'} id="email-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
@@ -60,7 +60,7 @@ export default function SignInPage() {
                         />
                         {state?.errors?.properties?.password && (
                             state.errors?.properties?.password.errors?.map(error => (
-                                <p key={'password-error'} id="password-error" className="text-sm text-red-500">
+                                <p key={'password-error'} id="password-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))

@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  /* --background: #ffffff; */
-  /* --foreground: #171717; */
-    --background: #18181A;
-    --foreground: #ededed;
-    --background-contrast: #111111;
-    --background-highlight: #3B3B3B;
-    --text-color: #DDDDDD;
-    --accent: #032235;
-    --color-warn: yellow;
+    /* --background: #18181A; */
+    /* --foreground: #ededed; */
+    /* --background-contrast: #111111; */
+    /* --background-highlight: #3B3B3B; */
+    /* --text-color: #DDDDDD; */
+    /* --accent: #032235; */
+    /* --color-warn: yellow; */
 }
 
 @theme {
@@ -28,8 +26,9 @@
     --color-muted: #9ca3af;
 
     /* Акценты */
-    --color-accent: #10b981;
-    --color-accent-soft: rgba(16, 185, 129, 0.18);
+    --color-accent: #032235;
+    --color-success: #10b981;
+    --color-success-soft: rgba(16, 185, 129, 0.18);
     --color-danger: #f87171;
     --color-danger-soft: rgba(248, 113, 113, 0.14);
 
@@ -89,37 +88,37 @@
     }
 
     input {
-      @apply border rounded-sm py-1 px-1.5;
+      @apply border border-border rounded-sm py-1 px-1.5;
     }
 
     textarea {
-      @apply border rounded-sm py-1 px-1.5;
+      @apply border border-border rounded-sm py-1 px-1.5;
     }
 
     button {
-      @apply rounded-sm py-1 px-1.5;
+      @apply rounded-sm border-border py-1 px-1.5;
     }
 }
 
 /* It must not a part of global styles (Cell component class mods) */
 @layer components {
     .cell {
-        background-color: var(--background-contrast);
+        background-color: var(--color-surface);
 
         &:hover {
-            background-color: var(--background-highlight)
+            background-color: var(--color-hover)
         }
     }
     .cell--holiday {
-        background-color: oklch(from var(--background) calc(l + 0.05) c h);
+        background-color: var(--color-card);
 
         &:hover {
-            background-color: var(--background-highlight);
+            background-color: var(--color-hover);
         }
     }
 
     .cell--active {
-        background-color: var(--accent);
+        background-color: var(--color-accent);
     }
 
     .cell--filled {
@@ -130,7 +129,7 @@
             right: .4rem;
             width: .4rem;
             height: .4rem;
-            background-color: var(--color-warn);
+            background-color: var(--color-prio-medium-dot);
             border-radius: 50%;
         }
     }

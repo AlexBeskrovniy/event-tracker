@@ -9,7 +9,7 @@ type FormButtonProps = {
 export default function FormButton({ text, loading, children }: PropsWithChildren<FormButtonProps>) {
     return (
         <button
-            className='bg-white text-black'
+            className='bg-accent text-foreground'
             disabled={loading}
         >
             { loading

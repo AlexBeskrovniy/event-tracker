@@ -30,14 +30,14 @@ export default function EventForm({ defaultDate }: EventFormProps) {
     const { calendar } = useCalendarContext();
 
     return (
-        <div className='bg-(--background-contrast) px-4 py-6 my-auto w-[min(400px,90vw)] flex flex-col border rounded-lg'>
+        <div className='bg-surface px-4 py-6 my-auto w-[min(400px,90vw)] flex flex-col border border-border rounded-lg'>
         <h1 className='text-2xl font-bold'>Add new event</h1>
             <form
                 action={formAction}
                 className='flex flex-col gap-10 my-8'
             >
                 {state.message && !state.success && (
-                    <div className="rounded-md px-3 py-2 text-sm text-red-500">
+                    <div className="rounded-md px-3 py-2 text-sm text-danger">
                         {state.message}
                     </div>
                 )}
@@ -68,7 +68,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                             />
                             {state?.errors?.properties?.date && (
                                 state.errors?.properties?.date.errors?.map(error => (
-                                    <p key={'date-error'} id="date-error" className="text-sm text-red-500">
+                                    <p key={'date-error'} id="date-error" className="text-sm text-danger">
                                         {error}
                                     </p>
                                 ))
@@ -87,7 +87,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                         />
                         {state?.errors?.properties?.title && (
                             state.errors?.properties?.title.errors?.map(error => (
-                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                                <p key={'title-error'} id="title-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
@@ -131,7 +131,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                             </div>
                             {state?.errors?.properties?.priority && (
                                 state.errors?.properties?.priority.errors?.map(error => (
-                                    <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                                    <p key={'title-error'} id="title-error" className="text-sm text-danger">
                                         {error}
                                     </p>
                                 ))
@@ -149,7 +149,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                         </textarea>
                         {state?.errors?.properties?.description && (
                             state.errors?.properties?.description.errors?.map(error => (
-                                <p key={'title-error'} id="title-error" className="text-sm text-red-500">
+                                <p key={'title-error'} id="title-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
