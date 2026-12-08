@@ -3,10 +3,11 @@
 import dayjs from 'dayjs';
 import Link from 'next/link';
 import { Event } from '@/db/schema';
-import Icon, { Icons } from '@/app/components/ui/Icon';
+import { iconsStrokeWidth } from '@/lib/constants';
 import EventCard from '@/app/components/EventCard';
 import EventFormModal from '@/app/components/EventFormModal';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
+import { ChevronLeft } from 'lucide-react';
 
 type DayProps = {
     monthParam: string;
@@ -23,13 +24,13 @@ export default function Day({ monthParam, dayParam }: DayProps) {
 
     return (
         <>
-            <div className='flex items-center justify-between'>
+            <div className='flex-between py-8'>
                 <Link 
                     href={`/app/${calendar.slug}/${monthParam}`}
                     className='flex items-center justify-center gap-2 text-foreground cursor-pointer hover:opacity-65'
                 >
-                    <Icon id={Icons.ANGLE_LEFT} />
-                    Back
+                    <ChevronLeft className='size-4' strokeWidth={iconsStrokeWidth} />
+                    <span className='underline underline-offset-4'>Back</span>
                 </Link>
                 <h4>{DATE}</h4>
             </div>

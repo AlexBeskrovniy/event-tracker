@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-import IconsSprite from "@/app/components/ui/IconsSprite";
-
 const inter = Inter({
     subsets: ['latin', 'cyrillic'],
     variable: '--font-inter',
@@ -21,7 +19,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} h-full antialiased`}
     >
         <body className='min-h-full'>
-            <IconsSprite />
             <div className='min-h-screen my-0 mx-auto text-center'>
               {children}
             </div>

@@ -8,7 +8,7 @@ export default function Logout() {
             className='bg-accent'
             onClick={signOut}
         >
-            Log Out
+            Logout
         </button>
     );
 } 

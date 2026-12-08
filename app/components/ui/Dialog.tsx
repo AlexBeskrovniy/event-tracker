@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef, useEffect, type PropsWithChildren } from "react";
-import Icon, { Icons } from '@/app/components/ui/Icon';
+import { iconsStrokeWidth } from "@/lib/constants";
+import { X } from "lucide-react";
 
 type DialogProps = {
     isOpen: boolean;
@@ -49,7 +50,7 @@ export default function Dialog({ isOpen, setOpen, closeBtn, children }: PropsWit
                     className='absolute top-8 right-8 size-11 cursor-pointer'
                     onClick={handleClose}
                 >
-                    <Icon size='2em' id={Icons.CLOSE} />
+                    <X className='size-8' strokeWidth={iconsStrokeWidth} />
                 </button>
             )}
             <div className='size-fit'>

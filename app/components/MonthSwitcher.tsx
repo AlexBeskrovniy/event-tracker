@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import Icon, { Icons } from '@/app/components/ui/Icon';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 import { displayedMonth } from '@/lib/helpers';
+import { iconsStrokeWidth } from '@/lib/constants';
+import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 export default function MonthSwitcher () {
     const { calendar, year, month } = useCalendarContext();
@@ -13,16 +14,16 @@ export default function MonthSwitcher () {
     return (
         <div className='flex-between'>
             <Link
-                className='flex-center bg-accent text-foreground rounded-full cursor-pointer size-12'
+                className='flex-center bg-accent text-foreground cursor-pointer size-12'
                 href={`/app/${calendar?.slug}/${prev.y}-${prev.m}`}
             >
-                <Icon id={Icons.DOUBLE_ANGLE_LEFT}/>
+                <ChevronsLeft strokeWidth={iconsStrokeWidth} />
             </Link>
             <Link
-                className='flex-center bg-accent text-foreground rounded-full cursor-pointer size-12' 
+                className='flex-center bg-accent text-foreground cursor-pointer size-12' 
                 href={`/app/${calendar?.slug}/${next.y}-${next.m}`}
             >
-                <Icon id={Icons.DOUBLE_ANGLE_RIGHT}/>
+                <ChevronsRight strokeWidth={iconsStrokeWidth} />
             </Link>
         </div>
     );

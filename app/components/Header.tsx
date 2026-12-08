@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import Logout from "./auth/Logout";
+import { iconsStrokeWidth } from '@/lib/constants';
+import Logout from "@/app/components/auth/Logout";
+import { UserRound } from 'lucide-react';
 
 type HeaderProps = {
     user: Record<string, any> | null
@@ -13,7 +15,9 @@ export default function Header({ user }: HeaderProps) {
                    <div className="h-8 w-8 rounded-full shrink-0 overflow-hidden">
                         {user.image
                             ? <img className="h-full object-cover object-center" src={user.image} alt="Avatar" />
-                            : <div className="h-full object-cover object-center bg-red-800">U</div>
+                            : <div className="flex-center h-full bg-accent">
+                                <UserRound className='size-5' strokeWidth={iconsStrokeWidth} />
+                            </div>
                         }
                         
                     </div>

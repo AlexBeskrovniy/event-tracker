@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useActionState } from 'react';
-import { signUpWithEmail, type ActionResponse } from '@/app/actions/auth';
+import { signInWithEmail, type ActionResponse } from '@/app/actions/auth';
 import FormButton from '@/app/components/ui/FormButton';
 import { GoogleSignInButton } from '@/app/components/auth/GoogleSignInButton';
 
@@ -13,7 +13,7 @@ const initialState: ActionResponse = {
 }
 
 export default function SignInPage() {
-    const [state, formAction, isPending] = useActionState(signUpWithEmail, initialState);
+    const [state, formAction, isPending] = useActionState(signInWithEmail, initialState);
 
     return (
         <div className='bg-surface px-4 py-6 my-auto flex flex-col w-full border rounded-lg'>
@@ -36,6 +36,7 @@ export default function SignInPage() {
                             name="email"
                             id="user-email"
                             aria-describedby="email-error"
+                            autoComplete='email'
                             disabled={isPending}
                             required
                         />
