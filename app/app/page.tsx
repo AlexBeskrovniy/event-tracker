@@ -14,8 +14,7 @@ export default async function App() {
                 <ul>
                     {calendars.map(calendar => (
                         <li key={calendar.id}>
-                            <div>{calendar.name}</div>
-                            <Link href={`app/${calendar.slug}`}>Link to calendar</Link>
+                            <Link href={`app/${calendar.slug}`}>{calendar.name}</Link>
                         </li>
                     ))}
                 </ul>
