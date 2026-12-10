@@ -17,14 +17,14 @@ type DayProps = {
 
 export default function Day({ monthParam, dayParam }: DayProps) {
     const { calendar } = useCalendarContext();
-    if (!calendar) return;
-
     const date = `${monthParam}-${dayParam}`
     const [modalState, setModalState] = useState<EventFormModalState>({
         isOpen: false,
         defaultData: { date },
         mode: 'create'
     });
+
+    if (!calendar) return null;
 
     const dayEvents = calendar.events.filter((event: Partial<Event>) => (event.date === date));
     const DATE = dayjs(date).format('MMMM D dddd, YYYY');

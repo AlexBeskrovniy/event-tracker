@@ -27,12 +27,16 @@ export default function EventForm({ eventData, setModalState, mode = 'create' }:
 
             const res = await action(formData);
             if (res.success) {
-                setModalState({isOpen: false, defaultData: {
-                    date: eventData.date,
-                    title: '',
-                    priority: 'medium',
-                    description: ''
-                }});
+                setModalState({
+                    isOpen: false,
+                    mode: 'create',
+                    defaultData: {
+                        date: eventData.date,
+                        title: '',
+                        priority: 'medium',
+                        description: ''
+                    }
+                });
             }
             return res;
         } catch (err) {
@@ -113,7 +117,7 @@ export default function EventForm({ eventData, setModalState, mode = 'create' }:
                     <div className='flex flex-col gap-2'>
                         <p className='text-sm opacity-80'>Priority</p>
                         <div className='flex items-center gap-10'>
-                            <div className='flex item-center gap-4'>
+                            <div className='flex items-center gap-4'>
                                 <label htmlFor="priority-radio-1">Low</label>
                                 <input
                                     type="radio"
@@ -121,11 +125,11 @@ export default function EventForm({ eventData, setModalState, mode = 'create' }:
                                     value="low"
                                     id="priority-radio-1"
                                     aria-describedby='priority-error'
-                                    defaultChecked={eventData?.priority && eventData.priority === 'low'}
+                                    defaultChecked={eventData?.priority === 'low'}
                                 />
                             </div>
 
-                            <div className='flex item-center gap-4'>
+                            <div className='flex items-center gap-4'>
                                 <label htmlFor="priority-radio-2">Medium</label>
                                 <input
                                     type="radio"
@@ -133,11 +137,11 @@ export default function EventForm({ eventData, setModalState, mode = 'create' }:
                                     value="medium"
                                     id="priority-radio-2"
                                     aria-describedby='priority-error'
-                                    defaultChecked={mode === 'create' || (eventData?.priority && eventData.priority === 'medium')}
+                                    defaultChecked={mode === 'create' || eventData?.priority === 'medium'}
                                 />
                             </div>
 
-                            <div className='flex item-center gap-4'>
+                            <div className='flex items-center gap-4'>
                                 <label htmlFor="priority-radio-3">High</label>
                                 <input
                                     type="radio"
@@ -145,12 +149,12 @@ export default function EventForm({ eventData, setModalState, mode = 'create' }:
                                     value="high"
                                     id="priority-radio-3"
                                     aria-describedby='priority-error'
-                                    defaultChecked={eventData?.priority && eventData.priority === 'high'}
+                                    defaultChecked={eventData?.priority === 'high'}
                                 />
                             </div>
                             {state?.errors?.properties?.priority && (
-                                state.errors?.properties?.priority.errors?.map(error => (
-                                    <p key={'title-error'} id="title-error" className="text-sm text-danger">
+                                state.errors?.properties?.priority.errors?.map((error, idx) => (
+                                    <p key={`priority-error-${idx}`} id="priority-error" className="text-sm text-danger">
                                         {error}
                                     </p>
                                 ))
@@ -168,16 +172,16 @@ export default function EventForm({ eventData, setModalState, mode = 'create' }:
                         >
                         </textarea>
                         {state?.errors?.properties?.description && (
-                            state.errors?.properties?.description.errors?.map(error => (
-                                <p key={'title-error'} id="title-error" className="text-sm text-danger">
+                            state.errors?.properties?.description.errors?.map((error, idx) => (
+                                <p key={`description-error-${idx}`} id="description-error" className="text-sm text-danger">
                                     {error}
                                 </p>
                             ))
                         )}
                     </div>
 
-                    <input type="hidden" name="calendar_id" value={calendar?.id} />
-                    {mode === 'edit' && <input type="hidden" name="event_id" value={eventData.id} />}
+                    <input type="hidden" name="calendar_id" value={calendar?.id ?? ''} />
+                    {mode === 'edit' && <input type="hidden" name="event_id" value={eventData.id ?? ''} />}
                 </fieldset>
 
                 <FormButton loading={isPending} text={'Submit'} />

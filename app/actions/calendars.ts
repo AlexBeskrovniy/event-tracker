@@ -1,39 +1,14 @@
 'use server'
 
-import { updateTag } from 'next/cache';
 import { db } from '@/db/drizzle';
 import { calendars, type Calendar } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
-import { requireSession, getOneCalendar, type CalendarDTO } from '@/lib/dal';
-import { getMonthRange } from '@/lib/helpers';
 
 export type ActionResponse = {
   success: boolean;
   message: string;
   errors?: Record<string, string[]>;
   error?: string;
-}
-
-export async function getCurrentMonthData(slug: string, year: number, month: number): Promise<ActionResponse & { calendar?: CalendarDTO }> {
-    const session = await requireSession();
-    const range = getMonthRange(year, month);
-    const data = await getOneCalendar(session.user.id, slug, range);
-
-    if (!data) {
-        return {
-            success: false,
-            message: 'Faided to fetch data',
-            error: 'An error occured during fetching data'
-        }
-    }
-
-    updateTag('calendar');
-
-    return {
-        success: true,
-        message: 'Succesfully fetch calendar data for current month',
-        calendar: data
-    }
 }
 
 export async function createCalendar(calendar: {name: string}): Promise<ActionResponse & { calendar?: Calendar }> {
@@ -48,11 +23,23 @@ export async function createCalendar(calendar: {name: string}): Promise<ActionRe
             }
         }
 
-        // Validate calendar data here before insertion
+        const trimmedName = calendar.name.trim();
+        const slug = trimmedName
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+
+        if (!trimmedName || !slug) {
+            return {
+                success: false,
+                message: 'Invalid calendar name',
+                error: 'Calendar name must contain letters or digits'
+            }
+        }
 
         const newCalendar = await db.insert(calendars).values({
-            name: calendar.name,
-            slug: calendar.name.toLowerCase(),
+            name: trimmedName,
+            slug,
             userId: session.user.id
         }).returning();
 

@@ -1,9 +1,10 @@
 'use server'
 
 import { updateTag } from 'next/cache';
+import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/db/drizzle';
-import { events, type Event } from '@/db/schema';
+import { calendars, events } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
 import { type ActionResponse } from '@/lib/types';
 import { deleteOneEvent, updateOneEvent } from '@/lib/dal';
@@ -42,7 +43,6 @@ export async function createEvent(formData: FormData): Promise<ActionResponse> {
 
         const validationResult = EventInputSchema.safeParse(data);
         if (!validationResult.success) {
-            console.log(validationResult.error)
             return {
                 success: false,
                 message: 'Validation failed',
@@ -51,6 +51,24 @@ export async function createEvent(formData: FormData): Promise<ActionResponse> {
         }
         
         const validatedData = validationResult.data;
+        const ownedCalendar = await db
+            .select({ id: calendars.id })
+            .from(calendars)
+            .where(
+                and(
+                    eq(calendars.id, validatedData.calendarId),
+                    eq(calendars.userId, session.user.id)
+                )
+            );
+
+        if (ownedCalendar.length === 0) {
+            return {
+                success: false,
+                message: 'Calendar not found',
+                error: 'Forbidden'
+            }
+        }
+
         await db.insert(events).values({
             date: validatedData.date,
             title: validatedData.title,
@@ -59,7 +77,7 @@ export async function createEvent(formData: FormData): Promise<ActionResponse> {
             calendarId: validatedData.calendarId
         })
 
-        updateTag('calendar');
+        updateTag(`calendar:${session.user.id}`);
 
         return {
             success: true,
@@ -88,8 +106,8 @@ export async function deleteEvent(eventId: string): Promise<ActionResponse> {
             }
         }
 
-        await deleteOneEvent(eventId);
-        updateTag('calendar');
+        await deleteOneEvent(eventId, session.user.id);
+        updateTag(`calendar:${session.user.id}`);
 
         return {
             success: true,
@@ -137,8 +155,6 @@ export async function updateEvent(formData: FormData): Promise<ActionResponse> {
             description: formData.get('description') as string,
             calendarId: formData.get('calendar_id') as string
         }
-        console.log(data)
-
         const validationResult = EventInputSchema.safeParse(data);
         if (!validationResult.success) {
             return {
@@ -150,13 +166,13 @@ export async function updateEvent(formData: FormData): Promise<ActionResponse> {
         
         const validatedData = validationResult.data;
 
-        await updateOneEvent(eventId, {
+        await updateOneEvent(eventId, session.user.id, {
             date: validatedData.date,
             title: validatedData.title,
             priority: validatedData.priority,
-            description: validatedData.description
+            description: validatedData.description || null
         });
-        updateTag('calendar');
+        updateTag(`calendar:${session.user.id}`);
 
         return {
             success: true,
@@ -186,8 +202,8 @@ export async function completeEvent(eventId: string, status: boolean): Promise<A
             }
         }
 
-        await updateOneEvent(eventId, { completed: status });
-        updateTag('calendar');
+        await updateOneEvent(eventId, session.user.id, { completed: status });
+        updateTag(`calendar:${session.user.id}`);
 
         return {
             success: true,
