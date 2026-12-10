@@ -10,8 +10,6 @@ import MonthSwitcher from '@/app/components/MonthSwitcher';
 import EventFormModal, { type EventFormModalState } from '@/app/components/EventFormModal';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 
-const initDay = dayjs().get('date');
-
 export default function Month() {
     const {
         year,
@@ -19,9 +17,12 @@ export default function Month() {
         calendar,
     } = useCalendarContext();
 
-    if (!calendar) return;
+    const now = dayjs();
+    const TODAY = now.date();
+    const monthStart = dayjs(new Date(year, month, 1));
+    const DAYS_IN_MONTH = monthStart.daysInMonth();
+    const formDefaultDate = numsToDate(year, month, Math.min(TODAY, DAYS_IN_MONTH));
 
-    const formDefaultDate = numsToDate(year, month, initDay);
     const [modalState, setModalState] = useState<EventFormModalState>({
         isOpen: false,
         defaultData: {
@@ -30,11 +31,11 @@ export default function Month() {
         mode: 'create'
     });
 
+    if (!calendar) return null;
+
     const { events } = calendar;
-    const DAYS_IN_MONTH = dayjs().month(month).daysInMonth();
-    const selectedMonthTitle = dayjs().month(month).year(year).format('MMMM YYYY');
-    const isCurrentMonthAndYear = month === dayjs().get('month') && year === dayjs().get('year');
-    const TODAY = dayjs().get('date');
+    const selectedMonthTitle = monthStart.format('MMMM YYYY');
+    const isCurrentMonthAndYear = month === now.month() && year === now.year();
 
     const dayCells = [];
     for (let i = 1; i <= DAYS_IN_MONTH; i++) {

@@ -11,17 +11,19 @@ export default function MonthSwitcher () {
 
     const prev = currentMonthDisplay === 1 ? { y: year - 1, m: 12 } : { y: year, m: currentMonthDisplay - 1 };
     const next = currentMonthDisplay === 12 ? { y: year + 1, m: 1 } : { y: year, m: currentMonthDisplay + 1 };
+    const prevMonthStr = String(prev.m).padStart(2, '0');
+    const nextMonthStr = String(next.m).padStart(2, '0');
     return (
         <div className='flex-between'>
             <Link
                 className='flex-center bg-accent text-foreground cursor-pointer size-12'
-                href={`/app/${calendar?.slug}/${prev.y}-${prev.m}`}
+                href={`/app/${calendar?.slug}/${prev.y}-${prevMonthStr}`}
             >
                 <ChevronsLeft strokeWidth={iconsStrokeWidth} />
             </Link>
             <Link
                 className='flex-center bg-accent text-foreground cursor-pointer size-12' 
-                href={`/app/${calendar?.slug}/${next.y}-${next.m}`}
+                href={`/app/${calendar?.slug}/${next.y}-${nextMonthStr}`}
             >
                 <ChevronsRight strokeWidth={iconsStrokeWidth} />
             </Link>

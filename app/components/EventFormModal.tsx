@@ -20,16 +20,23 @@ export default function EventFormModal({ modalState, setModalState }: EventFormM
         <>
             <button
                 className='h-12 w-full bg-accent text-foreground flex-center mx-auto cursor-pointer fixed left-0 bottom-0'
-                onClick={() => setModalState(prev => ({...prev, isOpen: true}))}
+                onClick={() => setModalState(prev => ({
+                    isOpen: true,
+                    mode: 'create',
+                    defaultData: { date: prev.defaultData.date }
+                }))}
             >
                 <Plus className='size-6' strokeWidth={iconsStrokeWidth} />
             </button>
             <Dialog isOpen={modalState.isOpen} setModalState={setModalState} closeBtn>
-                <EventForm
-                    eventData={modalState.defaultData}
-                    setModalState={setModalState}
-                    mode={modalState.mode}
-                />
+                {modalState.isOpen && (
+                    <EventForm
+                        key={modalState.defaultData.id ?? 'create'}
+                        eventData={modalState.defaultData}
+                        setModalState={setModalState}
+                        mode={modalState.mode}
+                    />
+                )}
             </Dialog>
         </>
     );

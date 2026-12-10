@@ -32,6 +32,7 @@ export default function EventCard({ event, setModalState }: EventCardProps) {
                 }
             } catch (err) {
                 console.error(err);
+                setIsRemoving(false);
             }
         })
     }
@@ -76,29 +77,30 @@ export default function EventCard({ event, setModalState }: EventCardProps) {
             ].filter(Boolean).join(' ')}
         >
                 {/* Checkbox */}
-                <label className={['flex-center size-6 shrink-0 rounded-full border-[1.75px] text-white transition-all duration-150 active:scale-[0.84] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60',
-    			event.completed
-                    ? 'animate-check-pop border-success bg-success'
-                    : 'border-checkbox-border bg-transparent group-hover:border-success group-hover:bg-success-soft',
-                ].join(' ')}
+                <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={event.completed}
+                    aria-label={event.completed ? 'Mark as active' : 'Mark as completed'}
+                    disabled={isPending}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        toggleComplete();
+                    }}
+                    className={[
+                        'flex-center size-6 shrink-0 rounded-full border-[1.75px] text-white transition-all duration-150 active:scale-[0.84] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60',
+                        event.completed
+                            ? 'animate-check-pop border-success bg-success'
+                            : 'border-checkbox-border bg-transparent group-hover:border-success group-hover:bg-success-soft',
+                    ].join(' ')}
                 >
-                    <input
-                        aria-checked={event.completed}
-                        aria-label={event.completed ? 'Mark as competed' : 'Mark as active'}
-                        disabled={isPending}
-                        onChange={(e) => {
-                            e.stopPropagation()
-                            toggleComplete()
-                        }}
-                        hidden
-                    />
                     <span className={['transition-all duration-150',
                             event.completed ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
                         ].join(' ')}
                     >
                         <Check className='size-4' strokeWidth={iconsStrokeWidth} />
                     </span>
-                </label>
+                </button>
 
                 {/* Title, priority, description */}
                 <div className={['flex min-w-0 flex-1 flex-col gap-1 transition-opacity duration-200',

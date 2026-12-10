@@ -18,25 +18,27 @@ export default function Dialog({ isOpen, setModalState, closeBtn, children }: Pr
         const dialog = dialogRef.current;
         if (!dialog) return;
 
-        isOpen ? dialog.showModal() : dialog.close();
+        if (isOpen && !dialog.open) {
+            dialog.showModal();
+        } else if (!isOpen && dialog.open) {
+            dialog.close();
+        }
     }, [isOpen]);
 
     function handleClose() {
         if (setModalState) {
-            setModalState(prev => ({isOpen: false, defaultData: {
-                date: prev.defaultData.date,
-                title: '',
-                priority: 'medium',
-                description: ''
-            }}))
+            setModalState(prev => ({
+                isOpen: false,
+                mode: 'create',
+                defaultData: {
+                    date: prev.defaultData.date,
+                    title: '',
+                    priority: 'medium',
+                    description: ''
+                }
+            }))
         }
     }
-
-    function handleKeyDown(event: React.KeyboardEvent<HTMLDialogElement>) {
-        if (event.key === "Escape") {
-            handleClose();
-        }
-    };
 
     function handleClick(event: React.MouseEvent<HTMLDialogElement>) {
         if (event.target === dialogRef.current) {
@@ -48,7 +50,7 @@ export default function Dialog({ isOpen, setModalState, closeBtn, children }: Pr
         <dialog
             ref={dialogRef}
             className='size-full max-w-full max-h-full bg-transparent open:grid open:place-items-center backdrop:bg-black backdrop:opacity-90 backdrop:blur-3xl text-inherit'
-            onKeyDown={handleKeyDown}
+            onClose={handleClose}
             onClick={handleClick}
         >
             { closeBtn && (

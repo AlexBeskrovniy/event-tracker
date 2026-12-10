@@ -21,6 +21,10 @@ export default async function CalendarLayout({ params, children }: CalendarLayou
 async function CalendarLoader({ params, children }: CalendarLayoutProps) {
     const { calendar, month } = await params;
 
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+        notFound();
+    }
+
     const [initYear, initMonth] = dateToNums(month)
     const session = await requireSession();
 
