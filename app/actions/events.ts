@@ -108,6 +108,72 @@ export async function deleteEvent(eventId: string): Promise<ActionResponse> {
 
 }
 
+export async function updateEvent(formData: FormData): Promise<ActionResponse> {
+    try {
+        const { data: session } = await auth.getSession();
+        
+        if (!session?.user) {
+            return {
+                success: false,
+                message: 'Unauthorized access',
+                error: 'Unauthorized'
+            }
+        }
+
+        const eventId = formData.get('event_id') as string;
+
+        if (!eventId) {
+            return {
+                success: false,
+                message: 'Invalid event data',
+                error: 'Failed updating event'
+            }
+        }
+
+        const data = {
+            date: formData.get('date') as string,
+            title: formData.get('title') as string,
+            priority: formData.get('priority') as string,
+            description: formData.get('description') as string,
+            calendarId: formData.get('calendar_id') as string
+        }
+        console.log(data)
+
+        const validationResult = EventInputSchema.safeParse(data);
+        if (!validationResult.success) {
+            return {
+                success: false,
+                message: 'Validation failed',
+                errors: z.treeifyError(validationResult.error),
+            }
+        }
+        
+        const validatedData = validationResult.data;
+
+        await updateOneEvent(eventId, {
+            date: validatedData.date,
+            title: validatedData.title,
+            priority: validatedData.priority,
+            description: validatedData.description
+        });
+        updateTag('calendar');
+
+        return {
+            success: true,
+            message: 'Succesfully updated event'
+        }
+    } catch (err) {
+        console.error(err)
+
+        return {
+            success: false,
+            message: 'An error occured while updating the event',
+            error: 'Failed to update event'
+        }
+    }
+
+}
+
 export async function completeEvent(eventId: string, status: boolean): Promise<ActionResponse> {
     try {
         const { data: session } = await auth.getSession();

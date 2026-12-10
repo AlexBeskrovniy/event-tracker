@@ -4,14 +4,16 @@ import { useState, useTransition } from 'react';
 import { type Event } from '@/db/schema';
 import { deleteEvent, completeEvent } from '@/app/actions/events';
 import { iconsStrokeWidth } from '@/lib/constants';
+import { type EventFormModalState } from '@/app/components/EventFormModal';
 import PriorityBadge from '@/app/components/PriorityBadge';
 import { Check, PencilLine, Trash2 } from 'lucide-react';
 
 type EventCardProps = {
-    event: Omit<Event, 'createdAt' | 'updatedAt'>
+    event: Omit<Event, 'createdAt' | 'updatedAt'>;
+    setModalState: React.Dispatch<React.SetStateAction<EventFormModalState>>;
 }
 
-export default function EventCard({ event }: EventCardProps) {
+export default function EventCard({ event, setModalState }: EventCardProps) {
     const [isRemoving, setIsRemoving] = useState(false);
     const [isPending, startTransition] = useTransition();
 
@@ -49,7 +51,17 @@ export default function EventCard({ event }: EventCardProps) {
     }
 
     async function handleEdit() {
-
+        setModalState({
+            isOpen: true,
+            defaultData: {
+                date: event.date,
+                title: event.title,
+                priority: event.priority,
+                description: event.description,
+                id: event.id
+            },
+            mode: 'edit'
+        })
     }
 
     return (
@@ -93,7 +105,7 @@ export default function EventCard({ event }: EventCardProps) {
                     event.completed ? 'opacity-50' : 'opacity-100',
                     ].join(' ')}
                 >
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex-center flex-wrap gap-2">
     			        <span
                             className={[
                                 'wrap-break-word text-[14.5px] font-medium leading-[1.35] text-foreground',

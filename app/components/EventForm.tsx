@@ -1,11 +1,15 @@
 import { useActionState } from 'react';
 import { type ActionResponse } from '@/lib/types';
-import { createEvent } from '@/app/actions/events';
+import { createEvent, updateEvent } from '@/app/actions/events';
+import { type Event } from '@/db/schema';
+import { type EventFormModalState } from '@/app/components/EventFormModal';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 import FormButton from '@/app/components/ui/FormButton';
 
 type EventFormProps = {
-    defaultDate: string;
+    eventData: Partial<Event>;
+    setModalState: React.Dispatch<React.SetStateAction<EventFormModalState>>;
+    mode?: 'create' | 'edit';
 }
 
 const initialState: ActionResponse = {
@@ -14,10 +18,22 @@ const initialState: ActionResponse = {
   errors: undefined,
 }
 
-export default function EventForm({ defaultDate }: EventFormProps) {
+export default function EventForm({ eventData, setModalState, mode = 'create' }: EventFormProps) {
     const [state, formAction, isPending] = useActionState<ActionResponse, FormData>(async (_prevState: ActionResponse, formData: FormData) => {
         try {
-            const res = await createEvent(formData);
+            const action = mode === 'edit'
+                ? updateEvent
+                : createEvent
+
+            const res = await action(formData);
+            if (res.success) {
+                setModalState({isOpen: false, defaultData: {
+                    date: eventData.date,
+                    title: '',
+                    priority: 'medium',
+                    description: ''
+                }});
+            }
             return res;
         } catch (err) {
             console.error(err);
@@ -31,7 +47,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
 
     return (
         <div className='bg-surface px-4 py-6 my-auto w-[min(400px,90vw)] flex flex-col border border-border rounded-lg'>
-        <h1 className='text-2xl font-bold'>Add new event</h1>
+        <h1 className='text-2xl font-bold'>{mode === 'create' ? 'Add new event' : 'Edit event'}</h1>
             <form
                 action={formAction}
                 className='flex flex-col gap-10 my-8'
@@ -63,7 +79,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                                 name="date"
                                 id="event-date"
                                 aria-describedby='date-error'
-                                defaultValue={defaultDate}
+                                defaultValue={eventData?.date ?? ''}
                                 required
                             />
                             {state?.errors?.properties?.date && (
@@ -83,6 +99,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                             name="title"
                             id="event-title"
                             aria-describedby='title-error'
+                            defaultValue={eventData?.title ?? ''}
                             required
                         />
                         {state?.errors?.properties?.title && (
@@ -104,6 +121,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                                     value="low"
                                     id="priority-radio-1"
                                     aria-describedby='priority-error'
+                                    defaultChecked={eventData?.priority && eventData.priority === 'low'}
                                 />
                             </div>
 
@@ -115,7 +133,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                                     value="medium"
                                     id="priority-radio-2"
                                     aria-describedby='priority-error'
-                                    defaultChecked
+                                    defaultChecked={mode === 'create' || (eventData?.priority && eventData.priority === 'medium')}
                                 />
                             </div>
 
@@ -127,6 +145,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                                     value="high"
                                     id="priority-radio-3"
                                     aria-describedby='priority-error'
+                                    defaultChecked={eventData?.priority && eventData.priority === 'high'}
                                 />
                             </div>
                             {state?.errors?.properties?.priority && (
@@ -144,6 +163,7 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                             name="description" 
                             id="event-description"
                             aria-describedby='description-error'
+                            defaultValue={eventData?.description ?? ''}
                             rows={5}
                         >
                         </textarea>
@@ -155,8 +175,9 @@ export default function EventForm({ defaultDate }: EventFormProps) {
                             ))
                         )}
                     </div>
-                        
+
                     <input type="hidden" name="calendar_id" value={calendar?.id} />
+                    {mode === 'edit' && <input type="hidden" name="event_id" value={eventData.id} />}
                 </fieldset>
 
                 <FormButton loading={isPending} text={'Submit'} />

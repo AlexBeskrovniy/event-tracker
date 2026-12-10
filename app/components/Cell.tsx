@@ -37,7 +37,7 @@ export default function Cell({ day, month, year, calendar, isToday, hasData }: C
 
     return (
         <div
-            className={`relative text-foreground place-items-center py-4 cursor-pointer first:col-start-(--grid-start-position) ${classes}`}
+            className={`relative text-foreground place-items-center py-4 cursor-pointer first:col-start-(--grid-start-position) border border-border hover:border-hover ${classes}`}
             style={monthFirstDayPosition ? {'--grid-start-position': monthFirstDayPosition} as CellCustomCSSProps : {}}>
             <Link href={dayPageURL} className='abs-full'></Link>
             <span>{day}</span>

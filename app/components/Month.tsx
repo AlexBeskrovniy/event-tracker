@@ -1,12 +1,13 @@
 'use client'
 
 import dayjs from 'dayjs'
+import { useState } from 'react';
 import { Event } from '@/db/schema';
 import { numsToDate } from '@/lib/helpers';
 import Cell from '@/app/components/Cell';
 import WeekBar from '@/app/components/WeekBar';
 import MonthSwitcher from '@/app/components/MonthSwitcher';
-import EventFormModal from '@/app/components/EventFormModal';
+import EventFormModal, { type EventFormModalState } from '@/app/components/EventFormModal';
 import { useCalendarContext } from '@/app/components/providers/CalendarProvider';
 
 const initDay = dayjs().get('date');
@@ -18,9 +19,16 @@ export default function Month() {
         calendar,
     } = useCalendarContext();
 
-    const formDefaultDate = numsToDate(year, month, initDay);
-
     if (!calendar) return;
+
+    const formDefaultDate = numsToDate(year, month, initDay);
+    const [modalState, setModalState] = useState<EventFormModalState>({
+        isOpen: false,
+        defaultData: {
+            date: formDefaultDate
+        },
+        mode: 'create'
+    });
 
     const { events } = calendar;
     const DAYS_IN_MONTH = dayjs().month(month).daysInMonth();
@@ -59,7 +67,7 @@ export default function Month() {
                 <MonthSwitcher />
             </div>
 
-            <EventFormModal formDefaultDate={formDefaultDate} />
+            <EventFormModal { ...{modalState, setModalState} } />
         </>
     );
 }

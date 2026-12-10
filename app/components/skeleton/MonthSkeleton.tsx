@@ -54,25 +54,25 @@ export function MonthSkeleton({ showHeader = false }: CalendarSkeletonProps) {
                     {Array.from({ length: DAY_CELLS }).map((_, i) => {
                         const isEdgeEmpty = i === 0 || i >= 32
                         return (
-                    <div
-                        key={i}
-                        className={[
-                            'flex-center py-4 min-h-14',
-                            isEdgeEmpty ? 'bg-surface/40' : 'bg-card/75',
-                        ].join(' ')}
-                    >
-                        {!isEdgeEmpty && (
                             <div
-                                className="size-5 animate-pulse bg-hover"
-                                style={{
-                                    animationDelay: `${(i % 7) * 60}ms`,
-                                }}
-                            />
-                        )}
+                                key={i}
+                                className={[
+                                    'flex-center py-4 min-h-14',
+                                    isEdgeEmpty ? 'bg-surface/40' : 'bg-card/75',
+                                ].join(' ')}
+                            >
+                                {!isEdgeEmpty && (
+                                    <div
+                                        className="size-5 animate-pulse bg-hover"
+                                        style={{
+                                            animationDelay: `${(i % 7) * 60}ms`,
+                                        }}
+                                    />
+                                )}
 
-                </div>
+                            </div>
                         )
-                })}
+                    })}
                 </div>
             </div>
 

@@ -3,14 +3,15 @@
 import { useRef, useEffect, type PropsWithChildren } from "react";
 import { iconsStrokeWidth } from "@/lib/constants";
 import { X } from "lucide-react";
+import { type EventFormModalState } from "@/app/components/EventFormModal";
 
 type DialogProps = {
     isOpen: boolean;
-    setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+    setModalState: React.Dispatch<React.SetStateAction<EventFormModalState>>;
     closeBtn?: boolean;
 }
 
-export default function Dialog({ isOpen, setOpen, closeBtn, children }: PropsWithChildren<DialogProps>) {
+export default function Dialog({ isOpen, setModalState, closeBtn, children }: PropsWithChildren<DialogProps>) {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -21,8 +22,13 @@ export default function Dialog({ isOpen, setOpen, closeBtn, children }: PropsWit
     }, [isOpen]);
 
     function handleClose() {
-        if (setOpen) {
-            setOpen(false)
+        if (setModalState) {
+            setModalState(prev => ({isOpen: false, defaultData: {
+                date: prev.defaultData.date,
+                title: '',
+                priority: 'medium',
+                description: ''
+            }}))
         }
     }
 
