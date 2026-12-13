@@ -18,7 +18,6 @@ export default function SignInPage() {
     return (
         <div className='bg-surface px-4 py-6 my-auto flex flex-col w-full border rounded-lg'>
             <h1 className='text-2xl font-bold'>Welcome back</h1>
-            <p className='text-sm opacity-65'>Some slogan here</p>
             <form
                 action={formAction}
                 className='flex flex-col gap-10 my-8'
@@ -70,11 +69,11 @@ export default function SignInPage() {
                 </div>
                 <FormButton loading={isPending} text={'Submit'} />
             </form>
-            <p>Or</p>
+            <p className='my-4'>Or</p>
             <GoogleSignInButton />
-            <p className='flex gap-4 items-center justify-center text-sm opacity-65'>
+            <p className='flex-center gap-4 my-4 text-sm opacity-65'>
                 <span className='opacity-65'>Have not an account yet?</span>
-                <Link href="/auth/signup">Sign Up</Link>
+                <Link className='link_content link_text' href="/auth/signup">Sign Up</Link>
             </p>
         </div>
     );

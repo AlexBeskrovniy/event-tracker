@@ -11,5 +11,12 @@ export function GoogleSignInButton() {
     });
   };
 
-  return <button onClick={handleSignIn}>Sign in with Google</button>;
+  return (
+    <button
+        className='bg-accent text-foreground'
+        onClick={handleSignIn}
+    >
+        Sign in with <span className='text-amber-600'>Google</span>
+    </button>
+  );
 }

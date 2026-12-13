@@ -100,7 +100,6 @@
     }
 }
 
-/* It must not a part of global styles (Cell component class mods) */
 @layer components {
     .cell {
         background-color: var(--color-surface);
@@ -131,6 +130,20 @@
             height: .4rem;
             background-color: var(--color-prio-medium-dot);
             border-radius: 50%;
+        }
+    }
+
+    .link_text {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .link_content {
+        color: var(--color-foreground);
+        cursor: pointer;
+
+        &:hover {
+            opacity: .65;
         }
     }
 }

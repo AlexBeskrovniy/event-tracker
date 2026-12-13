@@ -34,10 +34,10 @@ export default function Day({ monthParam, dayParam }: DayProps) {
             <div className='flex-between py-8'>
                 <Link 
                     href={`/app/${calendar.slug}/${monthParam}`}
-                    className='flex-center gap-2 text-foreground cursor-pointer hover:opacity-65'
+                    className='flex-center gap-2 link_content'
                 >
                     <ChevronLeft className='size-4' strokeWidth={iconsStrokeWidth} />
-                    <span className='underline underline-offset-4'>Back</span>
+                    <span className='link_text'>Back</span>
                 </Link>
                 <h4>{DATE}</h4>
             </div>
