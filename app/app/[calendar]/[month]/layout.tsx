@@ -4,13 +4,13 @@ import { requireSession, getOneCalendar } from '@/lib/dal';
 import { dateToNums, getMonthRange } from '@/lib/helpers';
 import CalendarProvider from "@/app/components/providers/CalendarProvider";
 import Header from '@/app/components/Header';
-import { MonthSkeleton } from '@/app/components/skeleton/MonthSkeleton';
+import { AppSkeleton } from '@/app/components/skeleton/AppSkeleton';
 
 type CalendarLayoutProps = PropsWithChildren & { params: Promise<{calendar: string, month: string}> }
 
 export default async function CalendarLayout({ params, children }: CalendarLayoutProps) {
     return (
-        <Suspense fallback={<MonthSkeleton showHeader={true} />}>
+        <Suspense fallback={<AppSkeleton />}>
             <CalendarLoader params={params}>
                 { children }
             </CalendarLoader>

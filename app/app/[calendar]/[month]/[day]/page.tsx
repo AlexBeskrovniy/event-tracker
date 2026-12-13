@@ -1,14 +1,13 @@
-import { notFound } from 'next/navigation';
-import Day from '@/app/components/Day';
+import { Suspense } from 'react';
+import DayParamsLoader from '@/app/components/DayParamsLoader';
+import { DaySkeleton } from '@/app/components/skeleton/DaySkeleton';
 
-export default async function DayPage({ params }: { params: Promise<{ calendar: string, month: string, day: string }>}) {
-    const { month, day } = await params;
-
-    if (!/^(0[1-9]|[12]\d|3[01])$/.test(day)) {
-        notFound();
-    }
+export default function DayPage({ params }: { params: Promise<{ calendar: string, month: string, day: string }>}) {
 
     return (
-        <Day monthParam={month} dayParam={day} />
-    )
+        <Suspense fallback={<DaySkeleton count={3} />}>
+            <DayParamsLoader params={params} />
+        </Suspense>
+    );
 }
+

@@ -1,12 +1,7 @@
-type CalendarSkeletonProps = {
-    /** Set to true if the header (avatar + logout) is also part of the loading subtree */
-    showHeader?: boolean
-}
-
 const WEEKDAYS = 7
 const DAY_CELLS = 42 // 6 rows x 7 columns
 
-export function MonthSkeleton({ showHeader = false }: CalendarSkeletonProps) {
+export function MonthSkeleton() {
     return (
         <div
             role="status"
@@ -14,17 +9,6 @@ export function MonthSkeleton({ showHeader = false }: CalendarSkeletonProps) {
             className="mx-auto w-full"
         >
             <span className="sr-only">Loading calendar...</span>
-
-            {/* Optional Top Bar (avatar + logout) */}
-            {showHeader && (
-                <div
-                    aria-hidden="true"
-                    className="flex-between py-4"
-                >
-                    <div className="h-8 w-8 animate-pulse rounded-full bg-card" />
-                    <div className="h-8 w-16 animate-pulse rounded-md bg-card" />
-                </div>
-            )}
 
             {/* Centered Title & Month */}
             <div
