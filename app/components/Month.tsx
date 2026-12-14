@@ -58,8 +58,10 @@ export default function Month() {
 
     return (
         <>
-            <h1>{ calendar.user?.name } - { calendar.slug } calendar</h1>
-            <h3 className='mb-8'>{ selectedMonthTitle }</h3>
+            <div className='flex-between py-8'>
+                <h1 className='font-extrabold first-letter:uppercase text-accent-gradient'>{ calendar.slug }</h1>
+                <h3>{ selectedMonthTitle }</h3>
+            </div>
             <WeekBar />
             <div className='grid gap-1 grid-cols-7 grid-rows-6'>
                 { dayCells }

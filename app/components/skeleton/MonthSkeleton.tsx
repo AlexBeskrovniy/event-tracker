@@ -13,10 +13,10 @@ export function MonthSkeleton() {
             {/* Centered Title & Month */}
             <div
                 aria-hidden="true"
-                className="mb-8 flex flex-col items-center gap-2"
+                className="flex-between gap-4 py-8"
             >
-                <div className="h-5 w-44 animate-pulse rounded-md bg-card" />
-                <div className="h-4 w-28 animate-pulse rounded-md bg-card/80" />
+                <div className="h-4 w-11 animate-pulse rounded bg-card" />
+                <div className="h-5 w-36 animate-pulse rounded bg-card sm:w-56" />
             </div>
 
             {/* 7-Column Calendar Grid */}

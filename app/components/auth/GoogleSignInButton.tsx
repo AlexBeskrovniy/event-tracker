@@ -1,22 +1,39 @@
 'use client';
 
 import { authClient } from '@/lib/auth/client';
+import { useState } from 'react';
 
 export function GoogleSignInButton() {
+    const [loading, setLoading] = useState(false);
+  // const handleSignIn = async () => {
+  //   await authClient.signIn.social({
+  //     provider: 'google',
+  //     callbackURL: '/app',
+  //     newUserCallbackURL: '/app'
+  //   });
+  // };
+
   const handleSignIn = async () => {
-    await authClient.signIn.social({
-      provider: 'google',
-      callbackURL: '/app',
-      newUserCallbackURL: '/app'
-    });
-  };
+    setLoading(true);
+    try {
+        await authClient.signIn.social({
+            provider: 'google',
+            callbackURL: '/app',
+            newUserCallbackURL: '/app',
+        });
+    } catch (err) {
+        console.error(err);
+        setLoading(false);
+    }
+};
 
   return (
     <button
-        className='bg-accent text-foreground'
+        className='button'
         onClick={handleSignIn}
+        disabled={loading}
     >
-        Sign in with <span className='text-amber-600'>Google</span>
+        Sign in with <span className='text-accent-gradient'>Google</span>
     </button>
   );
 }

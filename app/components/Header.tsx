@@ -27,9 +27,16 @@ export default function Header({ user }: HeaderProps) {
                 </>
             ) : (
                 <>
-                    <nav>
-                        <Link href="/auth/signin">Sign In</Link>
-                        <Link href="/auth/signup">Sign Up</Link>
+                    <Link href="/" className="text-sm font-semibold text-foreground">
+                        Event Tracker
+                    </Link>
+                    <nav className="flex items-center gap-4 text-sm">
+                        <Link href="/auth/signin" className="text-muted transition-colors hover:text-foreground">
+                            Sign In
+                        </Link>
+                        <Link href="/auth/signup" className="button">
+                            Sign Up
+                        </Link>
                     </nav>
                 </>
             )}
