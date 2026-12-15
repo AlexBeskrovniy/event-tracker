@@ -1,5 +1,11 @@
+import { HeaderSkeleton } from '@/app/components/skeleton/HeaderSkeleton';
+import { DaySkeleton } from '@/app/components/skeleton/DaySkeleton';
+
 export default function AppLoading() {
     return (
-        <p>...App Loading...</p>
+        <>
+            <HeaderSkeleton />
+            <DaySkeleton count={3} />
+        </>
     );
 }

@@ -68,7 +68,7 @@ export async function signUpWithEmail(
         }
     }
 
-    redirect('/app');
+    redirect('/app/default');
 }
 
 export async function signInWithEmail(
@@ -96,7 +96,7 @@ export async function signInWithEmail(
             error: error.message
         }
     }
-    redirect('/app');
+    redirect('/app/default');
 }
 
 export async function signOut() {

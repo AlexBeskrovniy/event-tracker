@@ -33,7 +33,7 @@ export default function Day({ monthParam, dayParam }: DayProps) {
         <>
             <div className='flex-between py-8'>
                 <Link 
-                    href={`/app/${calendar.slug}/${monthParam}`}
+                    href={`/app/c/${calendar.slug}/${monthParam}`}
                     className='flex-center gap-2 link_content'
                 >
                     <ChevronLeft className='size-4' strokeWidth={iconsStrokeWidth} />

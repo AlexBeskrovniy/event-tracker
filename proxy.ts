@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth/server'
-import { getCurrentMonthParam } from '@/lib/helpers'
 
 const authMiddleware = auth.middleware({
     loginUrl: '/auth/signin',
@@ -16,7 +15,7 @@ export default async function proxy(request: NextRequest) {
             request.cookies.has('neon-auth.session_token')
 
         if (hasSessionCookie) {
-            return NextResponse.redirect(new URL(`/app/personal/${getCurrentMonthParam()}`, request.url))
+            return NextResponse.redirect(new URL(`/app/default`, request.url))
         }
 
         return NextResponse.next()

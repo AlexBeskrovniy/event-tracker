@@ -17,13 +17,13 @@ export default function MonthSwitcher () {
         <div className='flex-between'>
             <Link
                 className='flex-center bg-accent text-foreground cursor-pointer size-12'
-                href={`/app/${calendar?.slug}/${prev.y}-${prevMonthStr}`}
+                href={`/app/c/${calendar?.slug}/${prev.y}-${prevMonthStr}`}
             >
                 <ChevronsLeft strokeWidth={iconsStrokeWidth} />
             </Link>
             <Link
                 className='flex-center bg-accent text-foreground cursor-pointer size-12' 
-                href={`/app/${calendar?.slug}/${next.y}-${nextMonthStr}`}
+                href={`/app/c/${calendar?.slug}/${next.y}-${nextMonthStr}`}
             >
                 <ChevronsRight strokeWidth={iconsStrokeWidth} />
             </Link>

@@ -31,7 +31,7 @@ export default function Cell({ day, month, year, calendar, isToday, hasData }: C
     // || 7 - because of 'Sunday' dayjs index === 0
     const monthFirstDayPosition = day === 1 ? dayIndex || 7 : null;
 
-    const dayPageURL = `/app/${calendar}/${year}-${displayedMonth(month).toString().padStart(2, '0')}/${day.toString().padStart(2, '0')}`;
+    const dayPageURL = `/app/c/${calendar}/${year}-${displayedMonth(month).toString().padStart(2, '0')}/${day.toString().padStart(2, '0')}`;
     
     const classes = `cell ${holidayClass} ${activeClass} ${filledClass}`;
 

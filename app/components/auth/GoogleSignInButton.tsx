@@ -5,26 +5,19 @@ import { useState } from 'react';
 
 export function GoogleSignInButton() {
     const [loading, setLoading] = useState(false);
-  // const handleSignIn = async () => {
-  //   await authClient.signIn.social({
-  //     provider: 'google',
-  //     callbackURL: '/app',
-  //     newUserCallbackURL: '/app'
-  //   });
-  // };
 
-  const handleSignIn = async () => {
-    setLoading(true);
-    try {
-        await authClient.signIn.social({
-            provider: 'google',
-            callbackURL: '/app',
-            newUserCallbackURL: '/app',
-        });
-    } catch (err) {
-        console.error(err);
-        setLoading(false);
-    }
+    const handleSignIn = async () => {
+        setLoading(true);
+        try {
+            await authClient.signIn.social({
+                provider: 'google',
+                callbackURL: '/app/default',
+                newUserCallbackURL: '/app/default',
+            });
+        } catch (err) {
+            console.error(err);
+            setLoading(false);
+        }
 };
 
   return (

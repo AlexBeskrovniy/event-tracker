@@ -18,5 +18,5 @@ export default function CalendarPage({ params }: Props) {
 async function RedirectToCurrentMonth({ params }: Props): Promise<null> {
     const { calendar } = await params
     await io();
-    redirect(`/app/${calendar}/${getCurrentMonthParam()}`)
+    redirect(`/app/c/${calendar}/${getCurrentMonthParam()}`)
 }

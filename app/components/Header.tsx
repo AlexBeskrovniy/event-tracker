@@ -12,29 +12,32 @@ export default function Header({ user }: HeaderProps) {
         <header className='flex-between py-4'>
             {user ? (
                 <>
-                   <div className="h-8 w-8 rounded-full shrink-0 overflow-hidden">
-                        {user.image
-                            ? <img className="h-full object-cover object-center" src={user.image} alt="Avatar" />
-                            : <div className="flex-center h-full bg-accent">
-                                <UserRound className='size-5' strokeWidth={iconsStrokeWidth} />
-                            </div>
-                        }
-                        
+                    <div className='flex-center gap-4'>
+                        <div className='h-8 w-8 rounded-full shrink-0 overflow-hidden'>
+                            {user.image
+                                ? <img className='h-full object-cover object-center' src={user.image} alt="Avatar" />
+                                : <div className='flex-center h-full bg-accent'>
+                                    <UserRound className='size-5' strokeWidth={iconsStrokeWidth} />
+                                </div>
+                            }
+                            
+                        </div>
+                        <Link href="/app" className='text-muted transition-colors hover:text-foreground'>
+                            Calendars
+                        </Link>
                     </div>
-                    <div className="text-sm">
-                        <Logout />
-                    </div>
+                    <Logout />
                 </>
             ) : (
                 <>
-                    <Link href="/" className="text-sm font-semibold text-foreground">
+                    <Link href="/" className='text-sm font-semibold text-foreground'>
                         Event Tracker
                     </Link>
-                    <nav className="flex items-center gap-4 text-sm">
-                        <Link href="/auth/signin" className="text-muted transition-colors hover:text-foreground">
+                    <nav className='flex items-center gap-4 text-sm'>
+                        <Link href="/auth/signin" className='text-muted transition-colors hover:text-foreground'>
                             Sign In
                         </Link>
-                        <Link href="/auth/signup" className="button">
+                        <Link href="/auth/signup" className='button'>
                             Sign Up
                         </Link>
                     </nav>

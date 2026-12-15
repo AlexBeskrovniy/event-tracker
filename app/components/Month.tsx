@@ -59,7 +59,7 @@ export default function Month() {
     return (
         <>
             <div className='flex-between py-8'>
-                <h1 className='font-extrabold first-letter:uppercase text-accent-gradient'>{ calendar.slug }</h1>
+                <h1 className='font-extrabold first-letter:uppercase text-accent-gradient'>{ calendar.slug.replaceAll('-', ' ') }</h1>
                 <h3>{ selectedMonthTitle }</h3>
             </div>
             <WeekBar />
