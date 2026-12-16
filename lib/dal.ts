@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { cacheLife, cacheTag } from 'next/cache';
+import { connection } from 'next/server';
 import { redirect } from 'next/navigation';
 import { db } from '@/db/drizzle';
 import { calendars, type Event, events } from '@/db/schema';
@@ -21,6 +22,7 @@ export type CalendarDTO = {
 } | undefined;
 
 export const verifySession = cache(async () => {
+    await connection();
     const { data: session } = await auth.getSession();
     
     return session ?? null
