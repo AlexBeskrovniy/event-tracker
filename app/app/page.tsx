@@ -5,6 +5,7 @@ import { iconsStrokeWidth } from '@/lib/constants';
 import CreateCalendar from '@/app/components/CreateCalendar';
 import Header from '@/app/components/Header';
 import CalendarForm from '@/app/components/CalendarForm';
+import DeleteCalendar from '@/app/components/DeleteCalendar';
 import { getCurrentMonthParam } from '@/lib/helpers';
 
 export default async function App() {
@@ -30,10 +31,10 @@ export default async function App() {
                             const isDefault = calendar.slug === 'personal';
 
                             return (
-                                <li key={calendar.id}>
+                                <li key={calendar.id} className='flex-center gap-8'>
                                     <Link
                                         href={`/app/c/${calendar.slug}/${getCurrentMonthParam()}`}
-                                        className='group flex items-center gap-4 border border-border bg-card p-4 shadow-card transition-all duration-150 hover:border-border-hover hover:bg-hover/40 hover:shadow-card-hover'
+                                        className='group flex grow items-center gap-4 border border-border bg-card p-4 shadow-card transition-all duration-150 hover:border-border-hover hover:bg-hover/40 hover:shadow-card-hover'
                                     >
                                         <div
                                             className={[
@@ -62,12 +63,12 @@ export default async function App() {
                                                 )}
                                             </div>
                                         </div>
-
                                         <ArrowRight
                                             className='size-4 shrink-0 text-muted transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-foreground'
                                             strokeWidth={iconsStrokeWidth}
                                         />
                                     </Link>
+                                    <DeleteCalendar id={calendar.id} name={calendar.name} />
                                 </li>
                             );
                         })}

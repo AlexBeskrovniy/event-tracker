@@ -3,6 +3,8 @@
 import { db } from '@/db/drizzle';
 import { calendars, type Calendar } from '@/db/schema';
 import { auth } from '@/lib/auth/server';
+import { deleteOneCalendar } from '@/lib/dal';
+import { revalidatePath } from 'next/cache';
 
 export type ActionResponse = {
   success: boolean;
@@ -56,6 +58,37 @@ export async function createCalendar(calendar: {name: string}): Promise<ActionRe
             success: false,
             message: 'An error occured while creating the calendar',
             error: 'Failed to create calendar'
+        }
+    }
+}
+
+export async function deleteCalendar(calendarId: string): Promise<ActionResponse> {
+    try {
+        const { data: session } = await auth.getSession();
+
+        if (!session?.user) {
+            return {
+                success: false,
+                message: 'Unauthorized access',
+                error: 'Unauthorized'
+            }
+        }
+
+        await deleteOneCalendar(calendarId, session.user.id);
+        
+        revalidatePath('/app');
+        return {
+            success: true,
+            message: 'Succesfully removed calendar'
+        }
+        
+    } catch (err) {
+        console.error(err)
+
+        return {
+            success: false,
+            message: 'An error occured while deleting the calendar',
+            error: 'Failed to delete calendar'
         }
     }
 }

@@ -99,6 +99,17 @@ export async function getOneCalendar(userId: string, slug: string, range: DateRa
     }
 }
 
+export async function deleteOneCalendar(calendarId: string, userId: string) {
+    try {
+        await db
+            .delete(calendars)
+            .where(and(eq(calendars.id, calendarId), eq(calendars.userId, userId)))
+    } catch (err) {
+        console.error('Error deleting calendar', err);
+        throw new Error('Failed to delete calendar');
+    }
+}
+
 export async function deleteOneEvent(eventId: string, userId: string) {
     try {
         const userCalendars = db
@@ -149,35 +160,3 @@ export async function updateOneEvent(
         throw new Error('Failed to update event');
     }
 }
-
-// export async function getEvents(calendarId: string, date: string) {
-//     try {
-//         const result = await db.query.events.findMany({
-//             where: {
-//                 calendarId,
-//                 date
-//             }
-//         })
-//
-//         return result;
-//     } catch (err) {
-//         console.error('Error fetching events', err);
-//         throw new Error('Failed to fetch events');
-//     }
-//
-// }
-//
-// export async function getOneEvent(id: string) {
-//     try {
-//         const result = await db.query.events.findFirst({
-//             where: {
-//                 id
-//             }
-//         });
-//
-//         return result;
-//     } catch (err) {
-//         console.error('Error finding calendar', err);
-//         throw new Error('Failed to fetch event');
-//     }
-// }
