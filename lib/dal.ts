@@ -15,10 +15,10 @@ export type CalendarDTO = {
     user: {
         name: string;
         email: string;
-        image: string | null;
+        image?: string | null;
     } | null;
     events: Omit<Event, 'createdAt' | 'updatedAt'>[];
-} | undefined
+} | undefined;
 
 export const verifySession = cache(async () => {
     const { data: session } = await auth.getSession();

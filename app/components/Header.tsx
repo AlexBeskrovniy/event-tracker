@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { iconsStrokeWidth } from '@/lib/constants';
+import { type CalendarDTO } from '@/lib/dal';
 import Logout from "@/app/components/auth/Logout";
 import { UserRound } from 'lucide-react';
 
 type HeaderProps = {
-    user: Record<string, any> | null
+    user: Exclude<CalendarDTO, undefined>['user']
 }
 
 export default function Header({ user }: HeaderProps) {
@@ -15,7 +16,13 @@ export default function Header({ user }: HeaderProps) {
                     <div className='flex-center gap-4'>
                         <div className='h-8 w-8 rounded-full shrink-0 overflow-hidden'>
                             {user.image
-                                ? <img className='h-full object-cover object-center' src={user.image} alt="Avatar" />
+                                ? <img
+                                    className='h-full object-cover object-center'
+                                    src={user.image}
+                                    width="32"
+                                    height="32"
+                                    alt="User avatar"
+                                />
                                 : <div className='flex-center h-full bg-accent'>
                                     <UserRound className='size-5' strokeWidth={iconsStrokeWidth} />
                                 </div>

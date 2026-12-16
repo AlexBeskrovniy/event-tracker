@@ -2,7 +2,7 @@ import dayjs from 'dayjs'
 
 const days = [1, 2, 3, 4, 5, 6, 0].map(dayIndex => dayjs().day(dayIndex).format('ddd'));
 
-export default () => {
+export default function WeekBar() {
     return (
         <div className='grid gap-1 grid-cols-7 pb-1'>
             { days.map(day => (

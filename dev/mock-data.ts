@@ -8,7 +8,7 @@ type MockEvent = {
     category?: 'work' | 'rest' | 'learning';
 }
 
-const mockEvents: MockEvent[] = [
+export const mockEvents: MockEvent[] = [
     { id: '1', title: 'Meeting with the team', date: '2026-09-01', completed: true, category: 'work' },
     { id: '2', title: 'Travel to Paris', date: '2026-09-10', completed: false, category: 'rest' },
     { id: '3', title: 'Web development course', date: '2026-09-15', completed: false, category: 'learning' },
