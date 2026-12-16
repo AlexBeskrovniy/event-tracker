@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { type CalendarDTO } from '@/lib/dal';
+import Logo from './Logo';
 import UserAvatar from '@/app/components/UserAvatar';
 
 export type HeaderProps = {
@@ -18,9 +19,7 @@ export default function Header({ user }: HeaderProps) {
                 </>
             ) : (
                 <>
-                    <Link href="/" className='text-sm font-semibold text-foreground'>
-                        Event Tracker
-                    </Link>
+                    <Logo />
                     <nav className='flex items-center gap-4 text-sm'>
                         <Link href="/auth/signin" className='text-muted transition-colors hover:text-foreground'>
                             Sign In

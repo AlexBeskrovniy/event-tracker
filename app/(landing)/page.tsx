@@ -227,7 +227,13 @@ export default function Home() {
             </main>
 
             <footer className="border-t border-border py-6 text-center text-xs text-muted">
-                Event Tracker — Built with Next.js 16, Drizzle &amp; Neon
+                <p className='mb-4'>Event Tracker — Built with Next.js 16, Drizzle &amp; Neon</p>
+                <Link
+                    href="/privacy"
+                    className='text-xs text-muted underline underline-offset-4 transition-colors hover:text-foreground'
+                >
+                    Privacy Policy
+                </Link>
             </footer>
         </div>
     );

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useActionState } from 'react';
 import { signInWithEmail, type ActionResponse } from '@/app/actions/auth';
+import Logo from '@/app/components/Logo';
 import FormButton from '@/app/components/ui/FormButton';
 import { GoogleSignInButton } from '@/app/components/auth/GoogleSignInButton';
 
@@ -17,6 +18,7 @@ export default function SignInPage() {
 
     return (
         <div className='bg-surface px-4 py-6 my-auto flex flex-col w-full border rounded-lg'>
+            <div className='mb-8'><Logo /></div>
             <h1 className='text-2xl font-bold'>Welcome back</h1>
             <form
                 action={formAction}
